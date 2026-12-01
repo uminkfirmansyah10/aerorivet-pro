@@ -23,10 +23,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor & Generate Android Project
+      - name: Install Capacitor and Generate Android Project
         run: |
           npm install
           npx cap add android
+          node -e "const fs=require('fs');const p='android/app/src/main/AndroidManifest.xml';let c=fs.readFileSync(p,'utf8');if(!c.includes('CAMERA')){c=c.replace('<application','<uses-permission android:name=\"android.permission.CAMERA\" />'+String.fromCharCode(10)+'    <application');fs.writeFileSync(p,c);}"
           npx cap sync android
 
       - name: Build Debug APK
@@ -35,13 +36,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload AeroRivetPro.apk Artifact
+      - name: Upload AeroRivetPro APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AeroRivetPro-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk- name: Install Capacitor & Generate Android Project
-     run: |
-       npm install
-       npx cap add android
-       sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <application|' android/app/src/main/AndroidManifest.xml
-       npx cap sync android
+          name: AeroRivetPro-v2-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
