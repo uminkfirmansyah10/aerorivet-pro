@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>AeroRivet Pro — Aircraft Structure Toolkit</title>
+  <title>AeroRivet Pro v2 — Aircraft Structure Toolkit</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <style>
@@ -55,7 +55,7 @@
       background: rgba(9, 13, 22, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,7 +65,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .brand-badge {
@@ -85,7 +85,7 @@
 
     .brand-title {
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.4px;
       display: flex;
       align-items: center;
@@ -96,7 +96,7 @@
       font-family: var(--mono);
       font-size: 10px;
       color: var(--cyan);
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
     }
 
@@ -128,9 +128,9 @@
 
     /* Container */
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 14px;
+      padding: 12px;
     }
 
     .tab-panel {
@@ -152,7 +152,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 12px;
     }
 
@@ -163,6 +163,7 @@
       margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid rgba(38, 51, 77, 0.7);
+      gap: 6px;
     }
 
     .card-title {
@@ -170,7 +171,7 @@
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: var(--cyan);
     }
 
@@ -181,6 +182,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .badge-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
@@ -189,7 +191,7 @@
     .badge-info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
 
     /* Form Controls */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
     label.field-label {
@@ -206,7 +208,7 @@
       border: 1px solid var(--border);
       color: var(--text-main);
       border-radius: 8px;
-      padding: 10px 11px;
+      padding: 9px 10px;
       font-family: var(--mono);
       font-size: 13px;
       outline: none;
@@ -235,20 +237,22 @@
       background: var(--bg-surface);
       color: var(--text-main);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--cyan-dark); border-color: var(--cyan); color: #fff; }
     .btn-amber { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #fbbf24; }
+    .btn-emerald { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #34d399; }
+    .btn-rose { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fb7185; }
 
     /* Preset Chips */
     .chip-row {
@@ -298,7 +302,7 @@
 
     .spec-v {
       font-family: var(--mono);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
       margin-top: 2px;
@@ -315,13 +319,13 @@
       background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 12px;
     }
 
     .hero-pn {
       font-family: var(--mono);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--amber);
       letter-spacing: 0.6px;
@@ -422,18 +426,95 @@
       margin-top: 4px;
     }
 
-    /* Bottom Navigation */
+    /* Toggle Switch Row */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-input);
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    /* Camera Scanner Viewport */
+    .cam-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      max-height: 430px;
+      background: #04070e;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #camVideo, #camFrozenImg {
+      width: 100%;
+      height: auto;
+      max-height: 430px;
+      object-fit: contain;
+      display: block;
+    }
+
+    #camOverlayCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .cam-placeholder {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
+
+    .mode-pill-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .mode-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Bottom Navigation (5 Tabs) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.96);
+      background: rgba(11, 17, 32, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
@@ -441,30 +522,30 @@
       border: none;
       background: transparent;
       color: var(--text-dim);
-      padding: 9px 4px;
+      padding: 8px 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3px;
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .nav-item.active {
       color: var(--cyan);
-      background: rgba(56, 189, 248, 0.08);
+      background: rgba(56, 189, 248, 0.09);
     }
 
     .nav-icon {
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1;
     }
 
     .toast {
       position: fixed;
-      top: 66px;
+      top: 64px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
@@ -478,6 +559,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+      white-space: nowrap;
     }
 
     .toast.show { opacity: 1; }
@@ -489,8 +571,8 @@
     <div class="brand">
       <div class="brand-badge">AR</div>
       <div>
-        <div class="brand-title">AeroRivet Pro</div>
-        <div class="brand-sub">AC 43.13-1B Structure</div>
+        <div class="brand-title">AeroRivet Pro <span class="badge badge-info" style="font-size:9px;">v2.0</span></div>
+        <div class="brand-sub">AC 43.13-1B &amp; AR Scan</div>
       </div>
     </div>
     <div class="unit-toggle">
@@ -499,7 +581,7 @@
     </div>
   </header>
 
-  <div id="toast" class="toast">Part Number disalin!</div>
+  <div id="toast" class="toast">Disalin!</div>
 
   <main class="container">
 
@@ -559,19 +641,17 @@
         </div>
       </div>
 
-      <!-- SVG Blueprint -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">2. Head Marking & Skema Ukur</span>
+          <span class="card-title">2. Head Marking &amp; Skema Ukur</span>
           <span class="badge badge-warn" id="decMarkLabel">DIMPLE</span>
         </div>
         <div class="svg-stage" id="decSvgStage"></div>
       </div>
 
-      <!-- Technical Specs -->
       <div class="card">
         <div class="card-header">
-          <span class="card-title">3. Spesifikasi & Ketebalan Barang Ideal</span>
+          <span class="card-title">3. Spesifikasi &amp; Ketebalan Barang Ideal</span>
           <span class="badge badge-ok" id="decHeatBadge">READY TO DRIVE</span>
         </div>
         <div class="spec-grid" id="decSpecsGrid"></div>
@@ -602,7 +682,7 @@
           </div>
         </div>
 
-        <label class="field-label">Preset Gauge Dirgantara (Klik untuk isi cepat Layer 1 / Layer 2):</label>
+        <label class="field-label">Preset Gauge Dirgantara (Klik isi cepat Layer 1 / Layer 2):</label>
         <div class="chip-row" id="gaugePresets"></div>
 
         <div class="grid-2" style="margin-top: 12px;">
@@ -625,7 +705,7 @@
           </div>
         </div>
 
-        <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; background: var(--bg-input); padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);">
+        <div class="switch-row" style="margin-top: 10px; margin-bottom: 0;">
           <span style="font-size: 12px; color: var(--text-muted);">Kompensasi Faying Sealant (+0.13 mm / .005")</span>
           <input type="checkbox" id="sealantCheck" onchange="calcIdealLength()" style="width: 18px; height: 18px; accent-color: var(--cyan);" />
         </div>
@@ -636,7 +716,6 @@
         </div>
       </div>
 
-      <!-- Hero Output -->
       <div class="hero-box">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
           <span style="font-family: var(--mono); font-size: 10px; color: var(--cyan); text-transform: uppercase;">Rekomendasi Rivet Ideal</span>
@@ -650,7 +729,6 @@
         <div id="idealAlerts"></div>
       </div>
 
-      <!-- 3-Way Comparison -->
       <div class="card">
         <div class="card-header">
           <span class="card-title">2. Perbandingan Dash (-1 vs Ideal vs +1)</span>
@@ -658,7 +736,6 @@
         <div class="grid-3" id="dashComparisonGrid"></div>
       </div>
 
-      <!-- Cross Section Visualizer -->
       <div class="card">
         <div class="card-header">
           <span class="card-title">3. Visualisasi Potongan Melintang</span>
@@ -670,7 +747,6 @@
         <div class="svg-stage" id="idealCrossSvg"></div>
       </div>
 
-      <!-- Matrix Table -->
       <div class="card">
         <div class="card-header">
           <span class="card-title">4. Matriks Referensi Cepat (Dash -2 s/d -12)</span>
@@ -695,7 +771,7 @@
     <section id="tab-bucktail" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Kalkulator Grip & Shop Head (AC 43.13-1B)</span>
+          <span class="card-title">Kalkulator Grip &amp; Shop Head (AC 43.13-1B)</span>
           <span class="badge badge-info">1.5D RULE</span>
         </div>
         <div class="grid-2" style="margin-bottom: 10px;">
@@ -727,12 +803,12 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: SIMULATOR LAYOUT 2D ==================== -->
+    <!-- ==================== TAB 4: LAYOUT 2D & PANJANG BARANG (OPSIONAL) ==================== -->
     <section id="tab-layout" class="tab-panel">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Simulator Pola & Jarak Lubang 2D</span>
-          <span class="badge badge-ok" id="layoutStatusBadge">LAYOUT AMAN</span>
+          <span class="card-title">Layout Lubang &amp; Panjang Barang</span>
+          <span class="badge badge-ok" id="layoutStatusBadge">STANDAR AC 43.13 OK</span>
         </div>
 
         <div class="grid-2" style="margin-bottom: 10px;">
@@ -740,8 +816,8 @@
             <label class="field-label">Pola Baris Rivet</label>
             <select id="layPattern" onchange="renderLayoutSim()">
               <option value="single">Single Row (1 Baris)</option>
-              <option value="double">Double Row Inline (2 Baris Sejajar)</option>
-              <option value="zigzag" selected>Zig-Zag / Staggered (2 Baris)</option>
+              <option value="double">Double Row Inline (2 Baris)</option>
+              <option value="zigzag" selected>Zig-Zag / Staggered</option>
             </select>
           </div>
           <div>
@@ -756,24 +832,179 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom: 8px;">
+        <!-- FITUR BARU: Mode Pengukuran Panjang Barang Opsional -->
+        <div class="switch-row">
           <div>
-            <label class="field-label">Edge Distance (<span id="lblEdgeVal">7.0 mm</span>)</label>
-            <input type="range" id="layEdge" min="3" max="20" step="0.2" value="7.0" oninput="renderLayoutSim()" />
+            <div style="font-size: 12px; font-weight: 700; color: var(--text-main);">Mode Ukuran Panjang Barang (Opsional)</div>
+            <div style="font-size: 10.5px; color: var(--text-muted);">Hitung otomatis jumlah titik rivet &amp; pitch presisi sesuai panjang pelat</div>
           </div>
-          <div>
-            <label class="field-label">Rivet Pitch (<span id="lblPitchVal">12.0 mm</span>)</label>
-            <input type="range" id="layPitch" min="6" max="32" step="0.5" value="12.0" oninput="renderLayoutSim()" />
+          <input type="checkbox" id="usePartLenCheck" checked onchange="togglePartLenMode()" style="width: 19px; height: 19px; accent-color: var(--cyan);" />
+        </div>
+
+        <!-- Panel Mode Ukuran Panjang Barang -->
+        <div id="partLenPanel" style="background: rgba(14, 165, 233, 0.07); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+          <div class="grid-2" style="margin-bottom: 8px;">
+            <div>
+              <label class="field-label" style="color: var(--cyan);">Panjang Total Barang (L) [<span class="unit-lbl">mm</span>]</label>
+              <input type="number" id="partTotalLen" step="0.5" min="10" value="150" oninput="renderLayoutSim()" />
+            </div>
+            <div>
+              <label class="field-label">Target Edge Distance (<span id="lblPartEdgeVal">7.0 mm</span>)</label>
+              <input type="number" id="partEdgeInput" step="0.1" min="2" value="7.0" oninput="renderLayoutSim()" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 8px;">
+            <div>
+              <label class="field-label">Mode Pembagian Pitch</label>
+              <select id="partPitchMode" onchange="renderLayoutSim()">
+                <option value="auto4d" selected>Otomatis Ideal (~4.0D Equal Pitch)</option>
+                <option value="auto3d">Otomatis Rapat (~3.0D Min Pitch)</option>
+                <option value="customCount">Tentukan Jumlah Titik Rivet</option>
+              </select>
+            </div>
+            <div id="customCountWrap" style="display:none;">
+              <label class="field-label">Jumlah Titik per Baris</label>
+              <input type="number" id="partRivetCount" min="2" max="100" value="12" oninput="renderLayoutSim()" />
+            </div>
+          </div>
+
+          <div class="spec-grid" id="partLenSummaryGrid"></div>
+        </div>
+
+        <!-- Panel Mode Manual Slider (jika opsional dimatikan) -->
+        <div id="manualSliderPanel" style="display:none;">
+          <div class="grid-2" style="margin-bottom: 8px;">
+            <div>
+              <label class="field-label">Edge Distance (<span id="lblEdgeVal">7.0 mm</span>)</label>
+              <input type="range" id="layEdge" min="3" max="20" step="0.2" value="7.0" oninput="renderLayoutSim()" />
+            </div>
+            <div>
+              <label class="field-label">Rivet Pitch (<span id="lblPitchVal">12.0 mm</span>)</label>
+              <input type="range" id="layPitch" min="6" max="32" step="0.5" value="12.0" oninput="renderLayoutSim()" />
+            </div>
           </div>
         </div>
 
         <div id="rowPitchWrap" style="margin-bottom: 10px;">
-          <label class="field-label">Transverse Row Pitch (<span id="lblRowPitchVal">9.5 mm</span>)</label>
+          <label class="field-label">Transverse Row Pitch / Jarak Antar Baris (<span id="lblRowPitchVal">9.5 mm</span>)</label>
           <input type="range" id="layRowPitch" min="5" max="25" step="0.5" value="9.5" oninput="renderLayoutSim()" />
         </div>
 
+        <!-- Blueprint Penunjukan Hasil Pengukuran pada Barang -->
         <div class="svg-stage" id="layoutSvgStage"></div>
+
+        <!-- Tabel Koordinat Titik Bor dari Tepi Kiri Barang -->
+        <div id="coordTableCard" style="margin-top: 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-family:var(--mono); font-size:11px; font-weight:700; color:var(--amber);">PENUNJUKAN KOORDINAT MARKING DARI TEPI KIRI (0.0)</span>
+            <button class="btn btn-primary" style="padding:4px 8px; font-size:10px;" onclick="copyCoordinates()">SALIN DATA</button>
+          </div>
+          <div class="table-wrap" style="max-height: 175px; overflow-y: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Titik</th>
+                  <th>Posisi dari Tepi Kiri (X)</th>
+                  <th>Jarak dari Sebelumnya</th>
+                  <th>Baris 2 (Zig-Zag)</th>
+                </tr>
+              </thead>
+              <tbody id="coordTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div id="layoutValidationList" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CAMERA SCANNER & PENGUKUR JARAK RIVET ==================== -->
+    <section id="tab-scanner" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Camera Rivet Pitch &amp; Edge Scanner</span>
+          <span class="badge badge-info" id="scanStatusBadge">SIAP SCAN</span>
+        </div>
+
+        <!-- Kontrol Kamera & Upload Foto -->
+        <div class="grid-3" style="margin-bottom: 10px;">
+          <button class="btn btn-primary" id="btnStartCam" onclick="startCamera()">&#128247; BUKA KAMERA</button>
+          <button class="btn btn-amber" id="btnFreezeCam" onclick="freezeCameraFrame()" disabled>&#10052; FREEZE / UKUR</button>
+          <label class="btn" style="margin:0; cursor:pointer;">
+            &#128193; FOTO GALERI
+            <input type="file" id="scanFileInput" accept="image/*" capture="environment" style="display:none;" onchange="loadScanImageFile(event)" />
+          </label>
+        </div>
+
+        <!-- Kalibrasi Skala Referensi -->
+        <div style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; margin-bottom: 10px;">
+          <div class="grid-2" style="margin-bottom: 6px;">
+            <div>
+              <label class="field-label">Referensi Ukuran Kalibrasi</label>
+              <select id="scanRefPreset" onchange="applyScanRefPreset()">
+                <option value="3.175">Diameter Rivet -4 (3.18 mm / 1/8")</option>
+                <option value="3.969">Diameter Rivet -5 (3.97 mm / 5/32")</option>
+                <option value="4.763">Diameter Rivet -6 (4.76 mm / 3/16")</option>
+                <option value="2.381">Diameter Rivet -3 (2.38 mm / 3/32")</option>
+                <option value="25.4">Penggaris / Garis 1 Inch (25.40 mm)</option>
+                <option value="50.0">Penggaris / Garis 50.00 mm</option>
+                <option value="custom">Input Ukuran Referensi Manual...</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">Nilai Referensi (<span class="unit-lbl">mm</span>)</label>
+              <input type="number" id="scanRefRealVal" step="0.01" value="3.18" oninput="recalcAllScanMeasurements()" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:11px;">
+            <span style="color: var(--text-muted);" id="scanScaleInfo">Skala: Belum dikalibrasi (Tarik garis 2 titik pada objek referensi)</span>
+            <span class="badge badge-warn" id="scanCalBadge">BELUM KALIBRASI</span>
+          </div>
+        </div>
+
+        <!-- Pilihan Mode Sentuh pada Layar Kamera -->
+        <div class="mode-pill-group">
+          <div class="mode-pill active" id="modeCalibrate" onclick="setScanMode('calibrate')">1. KALIBRASI (2 TITIK)</div>
+          <div class="mode-pill" id="modeMeasure" onclick="setScanMode('measure')">2. UKUR PITCH RIVET</div>
+          <div class="mode-pill" id="modeChain" onclick="setScanMode('chain')">3. RANTAI MULTI-RIVET</div>
+        </div>
+
+        <!-- Viewport Kamera + AR Overlay Canvas -->
+        <div class="cam-wrapper" id="camWrapper">
+          <div class="cam-placeholder" id="camPlaceholder">
+            <div style="font-size: 30px; margin-bottom: 6px;">&#128247;</div>
+            <div style="font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Scan Langsung Pelat &amp; Rivet Pesawat</div>
+            <div style="font-size: 11.5px; color: var(--text-muted); max-width: 310px; margin: 0 auto;">
+              1. Tekan <b>BUKA KAMERA</b> (atau pilih Foto Galeri).<br/>
+              2. Tekan <b>FREEZE</b> saat posisi stabil.<br/>
+              3. Tarik garis di atas 1 kepala rivet/penggaris untuk kalibrasi, lalu ketuk pusat rivet-rivet untuk mengukur jarak langsung.
+            </div>
+          </div>
+          <video id="camVideo" autoplay playsinline muted style="display:none;"></video>
+          <img id="camFrozenImg" style="display:none;" alt="Captured Frame" />
+          <canvas id="camOverlayCanvas"></canvas>
+        </div>
+
+        <!-- Tombol Aksi Overlay -->
+        <div class="grid-3" style="margin-top: 9px;">
+          <button class="btn" onclick="undoLastScanPoint()">&#8630; UNDO TITIK</button>
+          <button class="btn btn-rose" onclick="clearScanMeasurements()">&#128465; HAPUS GARIS</button>
+          <button class="btn btn-emerald" onclick="exportScanSnapshot()">&#128190; SIMPAN HASIL</button>
+        </div>
+      </div>
+
+      <!-- Hasil Pembacaan Jarak Tiap Rivet -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Hasil Pengukuran Jarak Tiap Rivet</span>
+          <span class="badge badge-ok" id="scanCountBadge">0 SEGMEN</span>
+        </div>
+        <div id="scanResultsList">
+          <div style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 10px;">
+            Belum ada garis pengukuran. Lakukan kalibrasi terlebih dahulu lalu ukur jarak antar pusat rivet.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -786,7 +1017,7 @@
     </button>
     <button class="nav-item" onclick="switchTab('ideal', this)">
       <span class="nav-icon">&#128207;</span>
-      <span>PANJANG IDEAL</span>
+      <span>PANJANG</span>
     </button>
     <button class="nav-item" onclick="switchTab('bucktail', this)">
       <span class="nav-icon">&#128296;</span>
@@ -794,7 +1025,11 @@
     </button>
     <button class="nav-item" onclick="switchTab('layout', this)">
       <span class="nav-icon">&#9638;</span>
-      <span>LAYOUT 2D</span>
+      <span>LAYOUT</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('scanner', this)">
+      <span class="nav-icon">&#128247;</span>
+      <span>SCAN CAM</span>
     </button>
   </nav>
 
@@ -828,6 +1063,7 @@
     let currentUnit = 'mm';
     let visualState = 'before';
     let recommendedDiaDash = 4;
+    let lastCoordClipboardText = '';
 
     function fmtLen(mmVal) {
       if (currentUnit === 'mm') return mmVal.toFixed(2) + ' mm';
@@ -842,7 +1078,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 1800);
+      setTimeout(() => t.classList.remove('show'), 2000);
     }
 
     function copyText(txt) {
@@ -858,12 +1094,12 @@
       document.getElementById('idealUnitTag').textContent = 'SATUAN: ' + u.toUpperCase();
       document.querySelectorAll('.unit-lbl').forEach(el => el.textContent = u);
 
-      // Convert active input values smoothly
       if (prev !== u) {
         const factor = u === 'in' ? (1 / 25.4) : 25.4;
         const dec = u === 'in' ? 3 : 2;
-        ['thk1', 'thk2', 'thk3', 'btGrip'].forEach(id => {
+        ['thk1', 'thk2', 'thk3', 'btGrip', 'partTotalLen', 'partEdgeInput', 'scanRefRealVal'].forEach(id => {
           const el = document.getElementById(id);
+          if (!el) return;
           const v = parseFloat(el.value) || 0;
           el.value = v === 0 ? 0 : (v * factor).toFixed(dec);
           el.step = u === 'in' ? '0.005' : '0.05';
@@ -875,6 +1111,7 @@
       calcIdealLength();
       calcBucktail();
       renderLayoutSim();
+      recalcAllScanMeasurements();
     }
 
     function switchTab(tabName, btnEl) {
@@ -882,9 +1119,9 @@
       document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabName).classList.add('active');
       btnEl.classList.add('active');
+      if (tabName === 'scanner') resizeScanCanvas();
     }
 
-    // Populate length dash dropdown (-2 to -16)
     function initLengthDropdown() {
       const sel = document.getElementById('decLen');
       for (let d = 2; d <= 16; d++) {
@@ -935,12 +1172,10 @@
       const lenInch = lDash / 16;
       const lenMM = lenInch * 25.4;
 
-      // Ideal material grip thickness = L - 1.5D
       const idealGripMM = Math.max(0, lenMM - 1.5 * dia.mm);
       const minGripMM = Math.max(0, lenMM - 1.7 * dia.mm);
       const maxGripMM = Math.max(0, lenMM - 1.3 * dia.mm);
 
-      // Single shear strength
       const areaIn2 = Math.PI * Math.pow(dia.inch / 2, 2);
       const shearLbs = Math.round(areaIn2 * alloy.shearKSI * 1000);
       const shearKN = (shearLbs * 0.00444822).toFixed(2);
@@ -985,13 +1220,13 @@
       `;
 
       document.getElementById('decAlertSlot').innerHTML = alloy.icebox
-        ? `<div class="alert-box alert-warn"><strong>Perhatian Alloy ${aCode}:</strong> ${alloy.desc}. Rivet harus di-anneal/solution heat-treat dan disimpan di freezer (icebox) sebelum dipasang agar tidak retak saat di-buck.</div>`
+        ? `<div class="alert-box alert-warn"><strong>Perhatian Alloy ${aCode}:</strong> ${alloy.desc}. Rivet harus di-anneal/solution heat-treat dan disimpan di freezer (icebox) sebelum dipasang.</div>`
         : '';
 
-      renderDecoderSvg(head, aCode, alloy, lenMM, dia.mm);
+      renderDecoderSvg(head, aCode, alloy, lenMM);
     }
 
-    function renderDecoderSvg(head, aCode, alloy, lenMM, diaMM) {
+    function renderDecoderSvg(head, aCode, alloy, lenMM) {
       let markSvg = '';
       if (aCode === 'AD') markSvg = `<circle cx="95" cy="95" r="7" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>`;
       else if (aCode === 'DD') markSvg = `<line x1="74" y1="88" x2="116" y2="88" stroke="#090d16" stroke-width="4"/><line x1="74" y1="102" x2="116" y2="102" stroke="#090d16" stroke-width="4"/>`;
@@ -1012,14 +1247,10 @@
           <circle cx="95" cy="95" r="44" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2.5"/>
           ${markSvg}
           <text x="95" y="162" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold">${alloy.mark}</text>
-
           <line x1="185" y1="20" x2="185" y2="165" stroke="#1e293b" stroke-dasharray="4 4"/>
-
           <text x="295" y="24" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">${head.csk ? 'OVERALL LENGTH (CSK)' : 'UNDER-HEAD LENGTH'}</text>
           ${sideHead}
           <rect x="260" y="82" width="40" height="72" rx="3" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
-
-          <!-- Dimension line -->
           <line x1="352" y1="${measureTopY}" x2="352" y2="154" stroke="#38bdf8" stroke-width="2"/>
           <line x1="335" y1="${measureTopY}" x2="360" y2="${measureTopY}" stroke="#38bdf8" stroke-width="1.5"/>
           <line x1="300" y1="154" x2="360" y2="154" stroke="#38bdf8" stroke-width="1.5"/>
@@ -1028,7 +1259,7 @@
       `;
     }
 
-    // --- TAB 2: PANJANG IDEAL BERDASARKAN KETEBALAN BARANG ---
+    // --- TAB 2: PANJANG IDEAL ---
     const GAUGE_LIST_MM = [0.63, 0.81, 1.02, 1.27, 1.60, 2.03, 2.54, 3.18];
 
     function renderGaugePresets() {
@@ -1078,7 +1309,6 @@
       const totalGripMM = t1MM + t2MM + t3MM + sealantMM;
       const maxSheetMM = Math.max(t1MM, t2MM, t3MM);
 
-      // AC 43.13-1B Rule: D >= 3 * thickest sheet
       const minDiaReqMM = maxSheetMM * 3;
       let recDash = 3;
       for (const k of [3, 4, 5, 6, 8]) {
@@ -1093,11 +1323,9 @@
       const diaDash = parseInt(document.getElementById('idealDia').value);
       const dia = DIAMETERS[diaDash];
 
-      // Required exact length = Total Grip + 1.5D
       const reqLenMM = totalGripMM + 1.5 * dia.mm;
       const reqLenInch = reqLenMM / 25.4;
 
-      // Nearest standard 1/16" dash (round up if > 1.35D bucktail, else nearest)
       let idealDash = Math.ceil(reqLenInch * 16);
       const lowerDash = Math.max(2, idealDash - 1);
       const lowerLenMM = (lowerDash / 16) * 25.4;
@@ -1149,17 +1377,15 @@
         </div>
       `;
 
-      // Knife-Edge Alert for Countersunk MS20426
       let alertsHtml = '';
       if (headCode === 'MS20426') {
         const cskDepthMM = dia.mm * 0.42;
         if (t1MM > 0 && t1MM < cskDepthMM) {
-          alertsHtml += `<div class="alert-box alert-danger"><strong>KNIFE-EDGE ALERT!</strong> Tebal Layer 1 (${fmtLen(t1MM)}) lebih tipis dari kedalaman kepala countersunk MS20426 (${fmtLen(cskDepthMM)}). Gunakan dimpling atau beralih ke MS20470 / NAS1097.</div>`;
+          alertsHtml += `<div class="alert-box alert-danger"><strong>KNIFE-EDGE ALERT!</strong> Tebal Layer 1 (${fmtLen(t1MM)}) lebih tipis dari kedalaman kepala countersunk MS20426 (${fmtLen(cskDepthMM)}). Gunakan dimpling atau MS20470.</div>`;
         }
       }
       document.getElementById('idealAlerts').innerHTML = alertsHtml;
 
-      // 3-Way Dash Comparison (-1, Ideal, +1)
       const compDashes = [Math.max(2, idealDash - 1), idealDash, idealDash + 1];
       document.getElementById('dashComparisonGrid').innerHTML = compDashes.map((d, idx) => {
         const lMM = (d / 16) * 25.4;
@@ -1178,10 +1404,8 @@
         `;
       }).join('');
 
-      // Cross-Section SVG Visualizer
       renderCrossSectionSvg(headCode, t1MM, t2MM, t3MM, dia.mm, stdLenMM, bucktailMM);
 
-      // Reference Matrix Table (-2 to -12)
       let rowsHtml = '';
       for (let d = 2; d <= 12; d++) {
         const lIn = d / 16;
@@ -1203,7 +1427,7 @@
     }
 
     function renderCrossSectionSvg(headCode, t1, t2, t3, diaMM, lenMM, buckMM) {
-      const scale = 14; // px per mm
+      const scale = 14;
       const h1 = Math.max(8, Math.min(34, t1 * scale));
       const h2 = Math.max(8, Math.min(34, t2 * scale));
       const h3 = t3 > 0 ? Math.max(6, Math.min(28, t3 * scale)) : 0;
@@ -1228,21 +1452,14 @@
 
       document.getElementById('idealCrossSvg').innerHTML = `
         <svg viewBox="0 0 420 215">
-          <!-- Sheet Layers -->
           <rect x="65" y="${topY}" width="290" height="${h1}" fill="#334155" stroke="#64748b"/>
           <text x="72" y="${topY + h1 / 2 + 4}" fill="#cbd5e1" font-family="monospace" font-size="10">L1: ${fmtLen(t1)}</text>
-
           <rect x="65" y="${topY + h1}" width="290" height="${h2}" fill="#1e293b" stroke="#64748b"/>
           <text x="72" y="${topY + h1 + h2 / 2 + 4}" fill="#cbd5e1" font-family="monospace" font-size="10">L2: ${fmtLen(t2)}</text>
-
           ${t3 > 0 ? `<rect x="65" y="${topY + h1 + h2}" width="290" height="${h3}" fill="#0f172a" stroke="#64748b"/>
           <text x="72" y="${topY + h1 + h2 + h3 / 2 + 4}" fill="#cbd5e1" font-family="monospace" font-size="10">L3: ${fmtLen(t3)}</text>` : ''}
-
-          <!-- Rivet -->
           ${bottomRivetSvg}
           ${headSvg}
-
-          <!-- Total Grip Callout -->
           <line x1="48" y1="${topY}" x2="48" y2="${botY}" stroke="#38bdf8" stroke-width="2"/>
           <line x1="42" y1="${topY}" x2="56" y2="${topY}" stroke="#38bdf8" stroke-width="1.5"/>
           <line x1="42" y1="${botY}" x2="56" y2="${botY}" stroke="#38bdf8" stroke-width="1.5"/>
@@ -1306,97 +1523,602 @@
       `;
     }
 
-    // --- TAB 4: SIMULATOR LAYOUT 2D ---
+    // --- TAB 4: SIMULATOR LAYOUT 2D + PENGUKURAN PANJANG BARANG OPSIONAL ---
+    function togglePartLenMode() {
+      const active = document.getElementById('usePartLenCheck').checked;
+      document.getElementById('partLenPanel').style.display = active ? 'block' : 'none';
+      document.getElementById('manualSliderPanel').style.display = active ? 'none' : 'block';
+      document.getElementById('coordTableCard').style.display = active ? 'block' : 'none';
+      renderLayoutSim();
+    }
+
+    function copyCoordinates() {
+      if (lastCoordClipboardText) copyText(lastCoordClipboardText);
+    }
+
     function renderLayoutSim() {
+      const mult = currentUnit === 'mm' ? 1 : 25.4;
       const pattern = document.getElementById('layPattern').value;
       const diaDash = parseInt(document.getElementById('layDia').value);
       const dia = DIAMETERS[diaDash];
+      const usePartLen = document.getElementById('usePartLenCheck').checked;
 
-      const edgeMM = parseFloat(document.getElementById('layEdge').value);
-      const pitchMM = parseFloat(document.getElementById('layPitch').value);
       const rowPitchMM = parseFloat(document.getElementById('layRowPitch').value);
-
-      document.getElementById('lblEdgeVal').textContent = fmtLen(edgeMM);
-      document.getElementById('lblPitchVal').textContent = fmtLen(pitchMM);
       document.getElementById('lblRowPitchVal').textContent = fmtLen(rowPitchMM);
       document.getElementById('rowPitchWrap').style.display = pattern === 'single' ? 'none' : 'block';
+
+      let edgeMM = 7.0;
+      let pitchMM = 12.0;
+      let partLenMM = 0;
+      let rivetCount = 4;
+      let usableSpanMM = 0;
+
+      if (usePartLen) {
+        partLenMM = Math.max(10, (parseFloat(document.getElementById('partTotalLen').value) || 150) * mult);
+        edgeMM = Math.max(1, (parseFloat(document.getElementById('partEdgeInput').value) || 7.0) * mult);
+        document.getElementById('lblPartEdgeVal').textContent = fmtLen(edgeMM);
+
+        usableSpanMM = Math.max(0, partLenMM - 2 * edgeMM);
+        const pitchMode = document.getElementById('partPitchMode').value;
+        document.getElementById('customCountWrap').style.display = pitchMode === 'customCount' ? 'block' : 'none';
+
+        if (pitchMode === 'customCount') {
+          rivetCount = Math.max(2, parseInt(document.getElementById('partRivetCount').value) || 2);
+          pitchMM = usableSpanMM / (rivetCount - 1);
+        } else {
+          const targetPitch = pitchMode === 'auto3d' ? (dia.mm * 3.1) : (dia.mm * 4.0);
+          const intervals = Math.max(1, Math.round(usableSpanMM / targetPitch));
+          rivetCount = intervals + 1;
+          pitchMM = usableSpanMM / intervals;
+        }
+
+        const totalRivetsAllRows = pattern === 'single'
+          ? rivetCount
+          : (pattern === 'zigzag' ? (rivetCount * 2 - 1) : (rivetCount * 2));
+
+        document.getElementById('partLenSummaryGrid').innerHTML = `
+          <div class="spec-item">
+            <div class="spec-k">Bentang Efektif (L - 2E)</div>
+            <div class="spec-v">${fmtLen(usableSpanMM)}</div>
+            <div class="spec-sub">Dari Tepi Kiri ke Kanan</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-k">Pitch Terhitung (${(pitchMM / dia.mm).toFixed(2)}D)</div>
+            <div class="spec-v" style="color:#38bdf8;">${fmtLen(pitchMM)}</div>
+            <div class="spec-sub">Jarak Presisi Antar Titik</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-k">Jumlah Titik / Baris</div>
+            <div class="spec-v" style="color:#fbbf24;">${rivetCount} Titik</div>
+            <div class="spec-sub">Total Semua Baris: ${totalRivetsAllRows} Rivet</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-k">Edge Kiri &amp; Kanan</div>
+            <div class="spec-v">${fmtLen(edgeMM)} (${(edgeMM / dia.mm).toFixed(2)}D)</div>
+            <div class="spec-sub">Simetris Kiri-Kanan</div>
+          </div>
+        `;
+      } else {
+        edgeMM = parseFloat(document.getElementById('layEdge').value);
+        pitchMM = parseFloat(document.getElementById('layPitch').value);
+        document.getElementById('lblEdgeVal').textContent = fmtLen(edgeMM);
+        document.getElementById('lblPitchVal').textContent = fmtLen(pitchMM);
+        rivetCount = 4;
+        partLenMM = 2 * edgeMM + (rivetCount - 1) * pitchMM;
+      }
 
       const edgeRatio = edgeMM / dia.mm;
       const pitchRatio = pitchMM / dia.mm;
       const rowRatio = rowPitchMM / dia.mm;
 
       const edgeOk = edgeRatio >= 2.0;
-      const pitchOk = pitchRatio >= 3.0;
+      const pitchOk = pitchRatio >= 3.0 && pitchRatio <= 8.0;
       const minRowReq = pattern === 'zigzag' ? 2.5 : 3.0;
       const rowOk = pattern === 'single' ? true : (rowRatio >= minRowReq);
       const allOk = edgeOk && pitchOk && rowOk;
 
       const statusBadge = document.getElementById('layoutStatusBadge');
-      statusBadge.textContent = allOk ? 'STANDAR AC 43.13 OK' : 'JARAK KURANG!';
+      statusBadge.textContent = allOk ? 'STANDAR AC 43.13 OK' : 'CEK JARAK / PITCH!';
       statusBadge.className = 'badge ' + (allOk ? 'badge-ok' : 'badge-err');
 
-      // Draw SVG blueprint
-      const pxPerMM = 9.5;
-      const rPx = Math.max(6, (dia.mm / 2) * pxPerMM);
-      const ePx = edgeMM * pxPerMM;
-      const pPx = pitchMM * pxPerMM;
-      const rpPx = rowPitchMM * pxPerMM;
+      // --- SVG VISUALIZATION WITH DIRECT DIMENSION CALLOUTS ON PART ---
+      const svgW = 440;
+      const svgH = 248;
+      const startX = 32;
+      const plateW = 376;
+      const startY = 42;
+      const plateH = pattern === 'single' ? 112 : 142;
 
-      const startX = 30;
-      const startY = 26;
-      const plateW = 360;
-      const plateH = pattern === 'single' ? 140 : 175;
+      const pxPerMM = plateW / Math.max(10, partLenMM);
+      const rPx = Math.max(4.5, Math.min(11, (dia.mm / 2) * pxPerMM));
+      const ePx = Math.min(plateW * 0.35, edgeMM * pxPerMM);
+      const pPx = pitchMM * pxPerMM;
+      const rpPx = Math.min(58, Math.max(24, rowPitchMM * 3.2));
 
       let rivetsSvg = '';
-      const count = 4;
-      for (let i = 0; i < count; i++) {
-        const cx = startX + ePx + i * pPx;
-        if (cx < startX + plateW - 12) {
-          rivetsSvg += `<circle cx="${cx}" cy="${startY + ePx}" r="${rPx}" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>`;
-          rivetsSvg += `<circle cx="${cx}" cy="${startY + ePx}" r="2" fill="#090d16"/>`;
+      let dimMarksSvg = '';
+      const maxDraw = Math.min(rivetCount, 24);
+
+      for (let i = 0; i < maxDraw; i++) {
+        const xPosMM = edgeMM + i * pitchMM;
+        const cx = startX + (xPosMM / partLenMM) * plateW;
+        const cy1 = startY + (pattern === 'single' ? plateH / 2 : 42);
+
+        rivetsSvg += `<circle cx="${cx}" cy="${cy1}" r="${rPx}" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.3"/>`;
+        rivetsSvg += `<circle cx="${cx}" cy="${cy1}" r="1.6" fill="#090d16"/>`;
+
+        // Penunjukan dimensi langsung di atas barang (Edge pertama & Pitch pertama)
+        if (i === 0) {
+          dimMarksSvg += `
+            <line x1="${startX}" y1="${cy1 - 22}" x2="${cx}" y2="${cy1 - 22}" stroke="#10b981" stroke-width="1.5"/>
+            <text x="${(startX + cx) / 2}" y="${cy1 - 26}" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="9.5" font-weight="bold">E=${fmtLen(edgeMM)}</text>
+          `;
         }
+        if (i === 1) {
+          const prevCx = startX + (edgeMM / partLenMM) * plateW;
+          dimMarksSvg += `
+            <line x1="${prevCx}" y1="${cy1 - 22}" x2="${cx}" y2="${cy1 - 22}" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="${(prevCx + cx) / 2}" y="${cy1 - 26}" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="9.5" font-weight="bold">P=${fmtLen(pitchMM)}</text>
+          `;
+        }
+
+        // Baris 2 (Double / Zig-Zag)
         if (pattern !== 'single') {
-          const offset = pattern === 'zigzag' ? pPx / 2 : 0;
-          const cx2 = cx + offset;
-          const cy2 = startY + ePx + rpPx;
-          if (cx2 < startX + plateW - 12 && cy2 < startY + plateH - 10) {
-            rivetsSvg += `<circle cx="${cx2}" cy="${cy2}" r="${rPx}" fill="#fbbf24" stroke="#f8fafc" stroke-width="1.5"/>`;
-            rivetsSvg += `<circle cx="${cx2}" cy="${cy2}" r="2" fill="#090d16"/>`;
+          const hasSecond = pattern === 'double' || (pattern === 'zigzag' && i < maxDraw - 1);
+          if (hasSecond) {
+            const xPos2MM = xPosMM + (pattern === 'zigzag' ? pitchMM / 2 : 0);
+            const cx2 = startX + (xPos2MM / partLenMM) * plateW;
+            const cy2 = cy1 + rpPx;
+            rivetsSvg += `<circle cx="${cx2}" cy="${cy2}" r="${rPx}" fill="#fbbf24" stroke="#f8fafc" stroke-width="1.3"/>`;
+            rivetsSvg += `<circle cx="${cx2}" cy="${cy2}" r="1.6" fill="#090d16"/>`;
           }
         }
       }
 
+      // Garis penunjukan Panjang Barang Total (L) di bagian bawah pelat
+      const dimY = startY + plateH + 22;
       document.getElementById('layoutSvgStage').innerHTML = `
-        <svg viewBox="0 0 420 220">
-          <!-- Aluminum Sheet -->
+        <svg viewBox="0 0 ${svgW} ${svgH}">
+          <!-- Tepi Kiri Referensi 0.0 -->
+          <text x="${startX}" y="16" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="10" font-weight="bold">0.0 (TEPI)</text>
+          <line x1="${startX}" y1="20" x2="${startX}" y2="${dimY + 5}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="${startX + plateW}" y1="20" x2="${startX + plateW}" y2="${dimY + 5}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+          <!-- Pelat Barang -->
           <rect x="${startX}" y="${startY}" width="${plateW}" height="${plateH}" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-          <!-- Edge Distance Guide Zone -->
+
+          <!-- Garis Edge Distance Guide -->
           <line x1="${startX + ePx}" y1="${startY}" x2="${startX + ePx}" y2="${startY + plateH}" stroke="${edgeOk ? '#10b981' : '#f43f5e'}" stroke-dasharray="4 3"/>
-          <line x1="${startX}" y1="${startY + ePx}" x2="${startX + plateW}" y2="${startY + ePx}" stroke="${edgeOk ? '#10b981' : '#f43f5e'}" stroke-dasharray="4 3"/>
+          <line x1="${startX + plateW - ePx}" y1="${startY}" x2="${startX + plateW - ePx}" y2="${startY + plateH}" stroke="${edgeOk ? '#10b981' : '#f43f5e'}" stroke-dasharray="4 3"/>
+
+          ${dimMarksSvg}
           ${rivetsSvg}
-          <text x="210" y="214" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">
-            Edge: ${edgeRatio.toFixed(2)}D (Min 2.0D) | Pitch: ${pitchRatio.toFixed(2)}D (Min 3.0D)
+
+          <!-- Total Panjang Barang Callout -->
+          <line x1="${startX}" y1="${dimY}" x2="${startX + plateW}" y2="${dimY}" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="${startX},${dimY} ${startX + 7},${dimY - 4} ${startX + 7},${dimY + 4}" fill="#38bdf8"/>
+          <polygon points="${startX + plateW},${dimY} ${startX + plateW - 7},${dimY - 4} ${startX + plateW - 7},${dimY + 4}" fill="#38bdf8"/>
+          <rect x="${svgW / 2 - 96}" y="${dimY - 10}" width="192" height="19" rx="4" fill="#090d16" stroke="#38bdf8" stroke-width="1"/>
+          <text x="${svgW / 2}" y="${dimY + 3}" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10.5" font-weight="bold">PANJANG BARANG: ${fmtLen(partLenMM)}</text>
+
+          <text x="${svgW / 2}" y="${svgH - 6}" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">
+            ${rivetCount} Titik/Baris | Edge: ${edgeRatio.toFixed(2)}D | Pitch: ${pitchRatio.toFixed(2)}D
           </text>
         </svg>
       `;
+
+      // Update Tabel Koordinat Marking dari Tepi Kiri (0.0)
+      if (usePartLen) {
+        let tbodyHtml = '';
+        let clipLines = [`AeroRivet Pro Layout - Panjang Barang: ${fmtLen(partLenMM)} | Edge: ${fmtLen(edgeMM)} | Pitch: ${fmtLen(pitchMM)}`];
+        const limitRows = Math.min(rivetCount, 60);
+        for (let i = 0; i < limitRows; i++) {
+          const xVal = edgeMM + i * pitchMM;
+          const stepTxt = i === 0 ? `${fmtLen(edgeMM)} (dari tepi)` : `+${fmtLen(pitchMM)}`;
+          const zigTxt = (pattern === 'zigzag' && i < rivetCount - 1)
+            ? fmtLen(xVal + pitchMM / 2)
+            : (pattern === 'double' ? fmtLen(xVal) : '-');
+          tbodyHtml += `
+            <tr>
+              <td>#${i + 1}</td>
+              <td style="color:#38bdf8; font-weight:700;">${fmtLen(xVal)}</td>
+              <td>${stepTxt}</td>
+              <td style="color:#fbbf24;">${zigTxt}</td>
+            </tr>
+          `;
+          clipLines.push(`#${i + 1}: X=${fmtLen(xVal)} (${stepTxt})`);
+        }
+        document.getElementById('coordTableBody').innerHTML = tbodyHtml;
+        lastCoordClipboardText = clipLines.join(' | ');
+      }
 
       document.getElementById('layoutValidationList').innerHTML = `
         <div class="spec-grid">
           <div class="spec-item" style="border-color:${edgeOk ? 'rgba(16,185,129,0.5)' : 'rgba(244,63,94,0.6)'};">
             <div class="spec-k">Edge Distance (Min 2.0D)</div>
             <div class="spec-v" style="color:${edgeOk ? '#34d399' : '#fb7185'};">${edgeRatio.toFixed(2)}D (${fmtLen(edgeMM)})</div>
-            <div class="spec-sub">Min: ${fmtLen(dia.mm * 2)}</div>
+            <div class="spec-sub">Min AC 43.13: ${fmtLen(dia.mm * 2)}</div>
           </div>
           <div class="spec-item" style="border-color:${pitchOk ? 'rgba(16,185,129,0.5)' : 'rgba(244,63,94,0.6)'};">
-            <div class="spec-k">Rivet Pitch (Min 3.0D)</div>
+            <div class="spec-k">Rivet Pitch (3.0D – 8.0D)</div>
             <div class="spec-v" style="color:${pitchOk ? '#34d399' : '#fb7185'};">${pitchRatio.toFixed(2)}D (${fmtLen(pitchMM)})</div>
-            <div class="spec-sub">Min: ${fmtLen(dia.mm * 3)}</div>
+            <div class="spec-sub">Min AC 43.13: ${fmtLen(dia.mm * 3)}</div>
           </div>
         </div>
       `;
     }
 
+    // --- TAB 5: CAMERA RIVET PITCH SCANNER (AR OVERLAY MEASUREMENT) ---
+    let camStream = null;
+    let camMode = 'calibrate'; // 'calibrate' | 'measure' | 'chain'
+    let isFrozen = false;
+    let pxPerMM = null; // calibrated scale
+    let calSegment = null; // { p1: {x,y}, p2: {x,y} }
+    let measuredSegments = []; // [{ p1, p2, label }]
+    let activeStartPt = null;
+    let activeDragPt = null;
+    let chainLastPt = null;
+
+    function applyScanRefPreset() {
+      const val = document.getElementById('scanRefPreset').value;
+      if (val !== 'custom') {
+        const mm = parseFloat(val);
+        const inp = document.getElementById('scanRefRealVal');
+        inp.value = currentUnit === 'mm' ? mm.toFixed(2) : (mm / 25.4).toFixed(3);
+        recalcAllScanMeasurements();
+      }
+    }
+
+    function setScanMode(m) {
+      camMode = m;
+      activeStartPt = null;
+      activeDragPt = null;
+      if (m !== 'chain') chainLastPt = null;
+      document.getElementById('modeCalibrate').classList.toggle('active', m === 'calibrate');
+      document.getElementById('modeMeasure').classList.toggle('active', m === 'measure');
+      document.getElementById('modeChain').classList.toggle('active', m === 'chain');
+      drawScanOverlay();
+    }
+
+    async function startCamera() {
+      try {
+        if (camStream) {
+          camStream.getTracks().forEach(t => t.stop());
+        }
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        const video = document.getElementById('camVideo');
+        const img = document.getElementById('camFrozenImg');
+        video.srcObject = camStream;
+        video.style.display = 'block';
+        img.style.display = 'none';
+        document.getElementById('camPlaceholder').style.display = 'none';
+        document.getElementById('btnFreezeCam').disabled = false;
+        isFrozen = false;
+        document.getElementById('scanStatusBadge').textContent = 'LIVE CAMERA';
+        document.getElementById('scanStatusBadge').className = 'badge badge-ok';
+        video.onloadedmetadata = () => resizeScanCanvas();
+      } catch (err) {
+        showToast('Kamera tidak tersedia / ditolak. Gunakan tombol FOTO GALERI.');
+        document.getElementById('scanStatusBadge').textContent = 'GUNAKAN FOTO';
+        document.getElementById('scanStatusBadge').className = 'badge badge-warn';
+      }
+    }
+
+    function freezeCameraFrame() {
+      const video = document.getElementById('camVideo');
+      if (!video || video.style.display === 'none') return;
+      const off = document.createElement('canvas');
+      off.width = video.videoWidth || 640;
+      off.height = video.videoHeight || 480;
+      off.getContext('2d').drawImage(video, 0, 0, off.width, off.height);
+
+      const img = document.getElementById('camFrozenImg');
+      img.src = off.toDataURL('image/jpeg', 0.92);
+      img.style.display = 'block';
+      video.style.display = 'none';
+      isFrozen = true;
+      document.getElementById('scanStatusBadge').textContent = 'FRAME TERKUNCI';
+      document.getElementById('scanStatusBadge').className = 'badge badge-warn';
+      img.onload = () => resizeScanCanvas();
+    }
+
+    function loadScanImageFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById('camFrozenImg');
+        const video = document.getElementById('camVideo');
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        video.style.display = 'none';
+        document.getElementById('camPlaceholder').style.display = 'none';
+        document.getElementById('btnFreezeCam').disabled = true;
+        isFrozen = true;
+        document.getElementById('scanStatusBadge').textContent = 'FOTO DIMUAT';
+        document.getElementById('scanStatusBadge').className = 'badge badge-ok';
+        img.onload = () => resizeScanCanvas();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resizeScanCanvas() {
+      const wrapper = document.getElementById('camWrapper');
+      const canvas = document.getElementById('camOverlayCanvas');
+      canvas.width = wrapper.clientWidth;
+      canvas.height = wrapper.clientHeight;
+      drawScanOverlay();
+    }
+
+    function getCanvasCoords(e) {
+      const canvas = document.getElementById('camOverlayCanvas');
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function distPx(a, b) {
+      return Math.hypot(b.x - a.x, b.y - a.y);
+    }
+
+    function getRefMM() {
+      const mult = currentUnit === 'mm' ? 1 : 25.4;
+      return Math.max(0.01, (parseFloat(document.getElementById('scanRefRealVal').value) || 3.18) * mult);
+    }
+
+    function recalcAllScanMeasurements() {
+      if (calSegment) {
+        const dPx = distPx(calSegment.p1, calSegment.p2);
+        if (dPx > 2) {
+          pxPerMM = dPx / getRefMM();
+          document.getElementById('scanScaleInfo').textContent =
+            `Skala Terkalibrasi: ${pxPerMM.toFixed(2)} px/mm (Ref: ${fmtLen(getRefMM())})`;
+          const cb = document.getElementById('scanCalBadge');
+          cb.textContent = 'TERKALIBRASI';
+          cb.className = 'badge badge-ok';
+        }
+      }
+      drawScanOverlay();
+      renderScanResultsList();
+    }
+
+    // Touch & Pointer Handlers for Interactive AR Overlay
+    const scanCanvas = document.getElementById('camOverlayCanvas');
+
+    scanCanvas.addEventListener('pointerdown', (e) => {
+      const pt = getCanvasCoords(e);
+      if (camMode === 'chain') {
+        if (!chainLastPt) {
+          chainLastPt = pt;
+          activeDragPt = pt;
+        } else {
+          measuredSegments.push({ p1: chainLastPt, p2: pt });
+          chainLastPt = pt;
+          activeDragPt = pt;
+          recalcAllScanMeasurements();
+        }
+      } else {
+        activeStartPt = pt;
+        activeDragPt = pt;
+      }
+      drawScanOverlay();
+    });
+
+    scanCanvas.addEventListener('pointermove', (e) => {
+      if (!activeStartPt && !chainLastPt) return;
+      activeDragPt = getCanvasCoords(e);
+      drawScanOverlay();
+    });
+
+    scanCanvas.addEventListener('pointerup', (e) => {
+      if (camMode === 'chain') return;
+      if (!activeStartPt) return;
+      const endPt = activeDragPt || getCanvasCoords(e);
+      if (distPx(activeStartPt, endPt) >= 6) {
+        if (camMode === 'calibrate') {
+          calSegment = { p1: activeStartPt, p2: endPt };
+          recalcAllScanMeasurements();
+          setScanMode('measure');
+          showToast('Kalibrasi selesai! Sekarang tarik/ketuk antar rivet.');
+        } else if (camMode === 'measure') {
+          measuredSegments.push({ p1: activeStartPt, p2: endPt });
+          recalcAllScanMeasurements();
+        }
+      }
+      activeStartPt = null;
+      activeDragPt = null;
+      drawScanOverlay();
+    });
+
+    function undoLastScanPoint() {
+      if (measuredSegments.length > 0) {
+        const last = measuredSegments.pop();
+        if (camMode === 'chain') chainLastPt = last.p1;
+      } else if (calSegment) {
+        calSegment = null;
+        pxPerMM = null;
+        document.getElementById('scanCalBadge').textContent = 'BELUM KALIBRASI';
+        document.getElementById('scanCalBadge').className = 'badge badge-warn';
+        document.getElementById('scanScaleInfo').textContent = 'Skala: Belum dikalibrasi';
+      }
+      drawScanOverlay();
+      renderScanResultsList();
+    }
+
+    function clearScanMeasurements() {
+      measuredSegments = [];
+      chainLastPt = null;
+      activeStartPt = null;
+      activeDragPt = null;
+      drawScanOverlay();
+      renderScanResultsList();
+    }
+
+    function drawDimensionLine(ctx, p1, p2, color, textLabel) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      // Crosshair endpoints
+      [p1, p2].forEach(p => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#090d16';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      // Pill Label at Midpoint
+      const mx = (p1.x + p2.x) / 2;
+      const my = (p1.y + p2.y) / 2 - 14;
+      ctx.font = 'bold 12px monospace';
+      const padX = 7;
+      const tw = ctx.measureText(textLabel).width;
+      ctx.fillStyle = 'rgba(9, 13, 22, 0.88)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(mx - tw / 2 - padX, my - 13, tw + padX * 2, 20, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.fillText(textLabel, mx, my + 1);
+      ctx.restore();
+    }
+
+    function drawScanOverlay() {
+      const canvas = document.getElementById('camOverlayCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle center reticle
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2 - 18, canvas.height / 2);
+      ctx.lineTo(canvas.width / 2 + 18, canvas.height / 2);
+      ctx.moveTo(canvas.width / 2, canvas.height / 2 - 18);
+      ctx.lineTo(canvas.width / 2, canvas.height / 2 + 18);
+      ctx.stroke();
+
+      // Draw Calibration Line (Amber)
+      if (calSegment) {
+        drawDimensionLine(ctx, calSegment.p1, calSegment.p2, '#f59e0b', `REF: ${fmtLen(getRefMM())}`);
+      }
+
+      // Draw Measured Rivet Pitch Lines (Cyan / Emerald)
+      measuredSegments.forEach((seg, idx) => {
+        const dPx = distPx(seg.p1, seg.p2);
+        const label = pxPerMM
+          ? `#${idx + 1}: ${fmtLen(dPx / pxPerMM)}`
+          : `#${idx + 1}: ${Math.round(dPx)} px (Kalibrasi dulu)`;
+        drawDimensionLine(ctx, seg.p1, seg.p2, '#38bdf8', label);
+      });
+
+      // Active dragging line
+      const origin = camMode === 'chain' ? chainLastPt : activeStartPt;
+      if (origin && activeDragPt) {
+        const dPx = distPx(origin, activeDragPt);
+        const previewTxt = camMode === 'calibrate'
+          ? `KALIBRASI (${Math.round(dPx)} px)`
+          : (pxPerMM ? fmtLen(dPx / pxPerMM) : `${Math.round(dPx)} px`);
+        drawDimensionLine(ctx, origin, activeDragPt, '#34d399', previewTxt);
+      }
+    }
+
+    function renderScanResultsList() {
+      const box = document.getElementById('scanResultsList');
+      document.getElementById('scanCountBadge').textContent = `${measuredSegments.length} SEGMEN`;
+
+      if (measuredSegments.length === 0) {
+        box.innerHTML = `<div style="font-size:12px; color:var(--text-muted); text-align:center; padding:8px;">Belum ada pengukuran jarak rivet.</div>`;
+        return;
+      }
+
+      let totalMM = 0;
+      const rows = measuredSegments.map((seg, i) => {
+        const dPx = distPx(seg.p1, seg.p2);
+        if (!pxPerMM) {
+          return `<tr><td>Rivet #${i + 1}→#${i + 2}</td><td>${Math.round(dPx)} px</td><td>Kalibrasi dulu</td></tr>`;
+        }
+        const mm = dPx / pxPerMM;
+        totalMM += mm;
+        // Cek rasio terhadap diameter -4 (3.18 mm) sebagai referensi cepat
+        const ratio4 = (mm / 3.175).toFixed(2);
+        return `
+          <tr>
+            <td>Rivet #${i + 1} → #${i + 2}</td>
+            <td style="color:#38bdf8; font-weight:700;">${fmtDual(mm)}</td>
+            <td style="color:#34d399;">~${ratio4}D (-4)</td>
+          </tr>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Segmen</th>
+                <th>Jarak Terukur</th>
+                <th>Rasio (-4)</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        ${pxPerMM && measuredSegments.length > 1 ? `<div style="margin-top:8px; font-family:var(--mono); font-size:11px; color:var(--amber); text-align:right;">Total Bentang Terukur: <b>${fmtDual(totalMM)}</b></div>` : ''}
+      `;
+    }
+
+    function exportScanSnapshot() {
+      const wrapper = document.getElementById('camWrapper');
+      const video = document.getElementById('camVideo');
+      const img = document.getElementById('camFrozenImg');
+      const overlay = document.getElementById('camOverlayCanvas');
+
+      const out = document.createElement('canvas');
+      out.width = overlay.width;
+      out.height = overlay.height;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#04070e';
+      ctx.fillRect(0, 0, out.width, out.height);
+
+      if (img.style.display !== 'none' && img.src) {
+        ctx.drawImage(img, 0, 0, out.width, out.height);
+      } else if (video.style.display !== 'none') {
+        ctx.drawImage(video, 0, 0, out.width, out.height);
+      }
+      ctx.drawImage(overlay, 0, 0);
+
+      const link = document.createElement('a');
+      link.download = `AeroRivet-Scan-${Date.now()}.png`;
+      link.href = out.toDataURL('image/png');
+      link.click();
+      showToast('Gambar hasil ukur disimpan!');
+    }
+
     // Boot
+    window.addEventListener('resize', resizeScanCanvas);
     initLengthDropdown();
     renderGaugePresets();
     syncFromDropdowns();

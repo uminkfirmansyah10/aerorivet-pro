@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aerorivet-pro-v1.2';
+const CACHE_NAME = 'aerorivet-pro-v2.0';
 const ASSETS = [
   './',
   './index.html',

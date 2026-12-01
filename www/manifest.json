@@ -1,7 +1,7 @@
 {
-  "name": "AeroRivet Pro - Aircraft Structure Toolkit",
+  "name": "AeroRivet Pro v2 - Aircraft Structure & AR Pitch Scanner",
   "short_name": "AeroRivet Pro",
-  "description": "Dekoder Rivet Dirgantara (MS/NAS), Kalkulator Panjang Ideal & Bucktail (AC 43.13-1B), dan Simulator Layout Lubang 2D Offline.",
+  "description": "Dekoder Rivet Dirgantara, Kalkulator Panjang Ideal & Layout Panjang Barang, serta Camera Rivet Pitch Scanner Offline.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

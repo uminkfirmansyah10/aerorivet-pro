@@ -1,7 +1,7 @@
 {
   "name": "aerorivet-pro",
-  "version": "1.2.0",
-  "description": "AeroRivet Pro - Aircraft Structure Rivet Decoder, Ideal Length Calculator & 2D Layout Simulator",
+  "version": "2.0.0",
+  "description": "AeroRivet Pro v2 - Aircraft Structure Rivet Decoder, Part-Length Layout & Camera Rivet Pitch Scanner",
   "scripts": {
     "build:android": "npx cap sync android && cd android && ./gradlew assembleDebug"
   },

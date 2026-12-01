@@ -16,22 +16,16 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
   <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#1e293b" stroke-width="6"/>
-  <!-- Grid reticle -->
-  <circle cx="256" cy="256" r="185" fill="none" stroke="#0ea5e9" stroke-opacity="0.2" stroke-width="3" stroke-dasharray="12 10"/>
-  <line x1="60" y1="256" x2="452" y2="256" stroke="#0ea5e9" stroke-opacity="0.18" stroke-width="2"/>
-  <line x1="256" y1="60" x2="256" y2="452" stroke="#0ea5e9" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="256" cy="256" r="185" fill="none" stroke="#0ea5e9" stroke-opacity="0.25" stroke-width="3" stroke-dasharray="12 10"/>
+  <!-- Camera Reticle Corners -->
+  <path d="M90 140 V90 H140 M372 90 H422 V140 M422 372 V422 H372 M140 422 H90 V372" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
   <!-- Sheet plates -->
-  <rect x="106" y="220" width="300" height="34" rx="4" fill="#334155" stroke="#475569" stroke-width="3"/>
-  <rect x="106" y="258" width="300" height="34" rx="4" fill="#1e293b" stroke="#475569" stroke-width="3"/>
-  <!-- Universal Rivet MS20470AD -->
-  <path d="M 186 220 C 186 168, 326 168, 326 220 Z" fill="url(#metal)" stroke="#f8fafc" stroke-width="3"/>
-  <circle cx="256" cy="194" r="9" fill="#0f172a"/>
-  <rect x="224" y="220" width="64" height="145" rx="6" fill="url(#metal)" stroke="#f8fafc" stroke-width="3"/>
-  <!-- Bucktail 1.5D marker -->
-  <line x1="205" y1="292" x2="205" y2="365" stroke="#f59e0b" stroke-width="4"/>
-  <line x1="196" y1="292" x2="214" y2="292" stroke="#f59e0b" stroke-width="4"/>
-  <line x1="196" y1="365" x2="214" y2="365" stroke="#f59e0b" stroke-width="4"/>
-  <!-- Badge -->
-  <rect x="136" y="395" width="240" height="44" rx="10" fill="url(#accent)"/>
-  <text x="256" y="424" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="24" fill="#020617" letter-spacing="2">AERORIVET</text>
+  <rect x="116" y="220" width="280" height="32" rx="4" fill="#334155" stroke="#475569" stroke-width="3"/>
+  <rect x="116" y="256" width="280" height="32" rx="4" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+  <!-- Universal Rivet -->
+  <path d="M 192 220 C 192 170, 320 170, 320 220 Z" fill="url(#metal)" stroke="#f8fafc" stroke-width="3"/>
+  <circle cx="256" cy="195" r="8" fill="#0f172a"/>
+  <rect x="226" y="220" width="60" height="135" rx="6" fill="url(#metal)" stroke="#f8fafc" stroke-width="3"/>
+  <rect x="136" y="388" width="240" height="44" rx="10" fill="url(#accent)"/>
+  <text x="256" y="417" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="22" fill="#020617" letter-spacing="1.5">AERORIVET 2</text>
 </svg>
