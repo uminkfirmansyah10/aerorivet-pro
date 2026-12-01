@@ -1,0 +1,9 @@
+{
+  "appId": "com.aerorivet.pro",
+  "appName": "AeroRivet Pro",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#090d16"
+  }
+}

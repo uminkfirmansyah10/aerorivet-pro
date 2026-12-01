@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AeroRivet Pro — Aircraft Structure Toolkit</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <style>
+    :root {
+      --bg-primary: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f33;
+      --bg-input: #0b1120;
+      --border: #26334d;
+      --border-active: #0ea5e9;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(74px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 13px;
+      color: #020617;
+      box-shadow: 0 0 14px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--cyan);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .unit-toggle {
+      display: flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .unit-btn.active {
+      background: var(--cyan-dark);
+      color: #ffffff;
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(38, 51, 77, 0.7);
+    }
+
+    .card-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-ok { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-err { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .badge-info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    /* Form Controls */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    label.field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 10px 11px;
+      font-family: var(--mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    .code-input-wrap {
+      display: flex;
+      gap: 8px;
+    }
+
+    .code-input-wrap input {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--cyan-dark); border-color: var(--cyan); color: #fff; }
+    .btn-amber { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #fbbf24; }
+
+    /* Preset Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .chip:active, .chip.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Spec Box */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .spec-item {
+      background: var(--bg-input);
+      border: 1px solid rgba(38, 51, 77, 0.8);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+
+    .spec-k {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    .spec-v {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .spec-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Hero Result */
+    .hero-box {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .hero-pn {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.6px;
+    }
+
+    /* SVG Blueprint Canvas */
+    .svg-stage {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Comparison 3-col */
+    .dash-comp {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      border-radius: 8px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .dash-comp.ideal {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid rgba(38, 51, 77, 0.7);
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    tr.row-highlight {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    /* Alert Box */
+    .alert-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .alert-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .alert-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+
+    /* Range Slider */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      margin-top: 4px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      padding: 9px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .nav-icon {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-badge">AR</div>
+      <div>
+        <div class="brand-title">AeroRivet Pro</div>
+        <div class="brand-sub">AC 43.13-1B Structure</div>
+      </div>
+    </div>
+    <div class="unit-toggle">
+      <button class="unit-btn active" id="btnUnitMM" onclick="setUnit('mm')">MM</button>
+      <button class="unit-btn" id="btnUnitIN" onclick="setUnit('in')">INCH</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast">Part Number disalin!</div>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: DEKODER RIVET ==================== -->
+    <section id="tab-decoder" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">1. Input / Rakit Kode Rivet</span>
+          <span class="badge badge-info" id="decStdBadge">MS / NAS</span>
+        </div>
+
+        <label class="field-label">Ketik Kode Langsung (Contoh: MS20470AD4-5, MS20426DD5-6)</label>
+        <div class="code-input-wrap" style="margin-bottom: 10px;">
+          <input type="text" id="decCodeInput" value="MS20470AD4-5" placeholder="MS20470AD4-5" oninput="parseCodeInput()" />
+          <button class="btn btn-primary" onclick="copyText(document.getElementById('decCodeInput').value)">SALIN</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 8px;">
+          <div>
+            <label class="field-label">Bentuk Kepala (Head)</label>
+            <select id="decHead" onchange="syncFromDropdowns()">
+              <option value="MS20470">MS20470 — Universal (Protruding)</option>
+              <option value="MS20426">MS20426 — Countersunk 100°</option>
+              <option value="NAS1097">NAS1097 — Shear Countersunk 100°</option>
+              <option value="MS20615">MS20615 — Brazier / Modified</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Material / Alloy Code</label>
+            <select id="decAlloy" onchange="syncFromDropdowns()">
+              <option value="AD">AD — 2117-T4 (Dimple)</option>
+              <option value="DD">DD — 2024-T31 Icebox (Double Dash)</option>
+              <option value="B">B — 5056-H32 Magnesium (Raised Tit)</option>
+              <option value="D">D — 2017-T4 Icebox (Raised Cross)</option>
+              <option value="E">E — 7050-T73 High Shear (Two Dimples)</option>
+              <option value="A">A — 1100 Pure Alum (Plain)</option>
+              <option value="M">M — Monel Ni-Cu (Recessed Triangle)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Diameter Dash (Kelipatan 1/32")</label>
+            <select id="decDia" onchange="syncFromDropdowns()">
+              <option value="3">-3 (3/32" / 2.38 mm)</option>
+              <option value="4" selected>-4 (1/8" / 3.18 mm)</option>
+              <option value="5">-5 (5/32" / 3.97 mm)</option>
+              <option value="6">-6 (3/16" / 4.76 mm)</option>
+              <option value="8">-8 (1/4" / 6.35 mm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Length Dash (Kelipatan 1/16")</label>
+            <select id="decLen" onchange="syncFromDropdowns()"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SVG Blueprint -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">2. Head Marking & Skema Ukur</span>
+          <span class="badge badge-warn" id="decMarkLabel">DIMPLE</span>
+        </div>
+        <div class="svg-stage" id="decSvgStage"></div>
+      </div>
+
+      <!-- Technical Specs -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">3. Spesifikasi & Ketebalan Barang Ideal</span>
+          <span class="badge badge-ok" id="decHeatBadge">READY TO DRIVE</span>
+        </div>
+        <div class="spec-grid" id="decSpecsGrid"></div>
+        <div id="decAlertSlot"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PANJANG IDEAL (KETEBALAN BARANG) ==================== -->
+    <section id="tab-ideal" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">1. Ketebalan Pelat / Barang (Stack-Up)</span>
+          <span class="badge badge-info" id="idealUnitTag">SATUAN: MM</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 8px;">
+          <div>
+            <label class="field-label">Layer 1 (Atas)</label>
+            <input type="number" id="thk1" step="0.01" min="0.1" value="1.27" oninput="calcIdealLength()" />
+          </div>
+          <div>
+            <label class="field-label">Layer 2 (Bawah)</label>
+            <input type="number" id="thk2" step="0.01" min="0.1" value="1.60" oninput="calcIdealLength()" />
+          </div>
+          <div>
+            <label class="field-label">Layer 3 (Opsional)</label>
+            <input type="number" id="thk3" step="0.01" min="0" value="0" oninput="calcIdealLength()" />
+          </div>
+        </div>
+
+        <label class="field-label">Preset Gauge Dirgantara (Klik untuk isi cepat Layer 1 / Layer 2):</label>
+        <div class="chip-row" id="gaugePresets"></div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div>
+            <label class="field-label">Tipe Kepala Rivet</label>
+            <select id="idealHead" onchange="calcIdealLength()">
+              <option value="MS20470">MS20470 (Universal)</option>
+              <option value="MS20426">MS20426 (Countersunk 100°)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Diameter Rivet</label>
+            <select id="idealDia" onchange="calcIdealLength()">
+              <option value="3">-3 (3/32" / 2.38 mm)</option>
+              <option value="4" selected>-4 (1/8" / 3.18 mm)</option>
+              <option value="5">-5 (5/32" / 3.97 mm)</option>
+              <option value="6">-6 (3/16" / 4.76 mm)</option>
+              <option value="8">-8 (1/4" / 6.35 mm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; background: var(--bg-input); padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);">
+          <span style="font-size: 12px; color: var(--text-muted);">Kompensasi Faying Sealant (+0.13 mm / .005")</span>
+          <input type="checkbox" id="sealantCheck" onchange="calcIdealLength()" style="width: 18px; height: 18px; accent-color: var(--cyan);" />
+        </div>
+
+        <div id="diaRecBar" style="margin-top: 10px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <span style="font-size: 11px; color: var(--cyan);" id="diaRecText">Rekomendasi Min. Diameter: -4</span>
+          <button class="btn btn-primary" style="padding: 5px 9px; font-size: 11px;" onclick="applyRecommendedDia()">PAKAI</button>
+        </div>
+      </div>
+
+      <!-- Hero Output -->
+      <div class="hero-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-family: var(--mono); font-size: 10px; color: var(--cyan); text-transform: uppercase;">Rekomendasi Rivet Ideal</span>
+          <span class="badge badge-ok" id="idealBuckRatioBadge">1.50D OPTIMAL</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <div class="hero-pn" id="idealPartNumber">MS20470AD4-4</div>
+          <button class="btn btn-amber" onclick="copyText(document.getElementById('idealPartNumber').textContent)">SALIN PN</button>
+        </div>
+        <div class="spec-grid" id="idealHeroStats"></div>
+        <div id="idealAlerts"></div>
+      </div>
+
+      <!-- 3-Way Comparison -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">2. Perbandingan Dash (-1 vs Ideal vs +1)</span>
+        </div>
+        <div class="grid-3" id="dashComparisonGrid"></div>
+      </div>
+
+      <!-- Cross Section Visualizer -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">3. Visualisasi Potongan Melintang</span>
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="btnStateBefore" onclick="setRivetVisualState('before')">SEBELUM</button>
+            <button class="unit-btn" id="btnStateAfter" onclick="setRivetVisualState('after')">SESUDAH</button>
+          </div>
+        </div>
+        <div class="svg-stage" id="idealCrossSvg"></div>
+      </div>
+
+      <!-- Matrix Table -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">4. Matriks Referensi Cepat (Dash -2 s/d -12)</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dash</th>
+                <th>Panjang (L)</th>
+                <th>Grip Ideal</th>
+                <th>Rentang Aman</th>
+              </tr>
+            </thead>
+            <tbody id="idealMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: KALKULATOR BUCKTAIL ==================== -->
+    <section id="tab-bucktail" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kalkulator Grip & Shop Head (AC 43.13-1B)</span>
+          <span class="badge badge-info">1.5D RULE</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="field-label">Total Grip Thickness (<span class="unit-lbl">mm</span>)</label>
+            <input type="number" id="btGrip" step="0.01" value="3.20" oninput="calcBucktail()" />
+          </div>
+          <div>
+            <label class="field-label">Diameter Rivet</label>
+            <select id="btDia" onchange="calcBucktail()">
+              <option value="3">-3 (3/32" / 2.38 mm)</option>
+              <option value="4" selected>-4 (1/8" / 3.18 mm)</option>
+              <option value="5">-5 (5/32" / 3.97 mm)</option>
+              <option value="6">-6 (3/16" / 4.76 mm)</option>
+              <option value="8">-8 (1/4" / 6.35 mm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="spec-grid" id="btResultsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Batas Inspeksi Shop Head (Setelah Bucking)</span>
+          <span class="badge badge-ok">QC CHECK</span>
+        </div>
+        <div class="spec-grid" id="btShopHeadGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SIMULATOR LAYOUT 2D ==================== -->
+    <section id="tab-layout" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Simulator Pola & Jarak Lubang 2D</span>
+          <span class="badge badge-ok" id="layoutStatusBadge">LAYOUT AMAN</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="field-label">Pola Baris Rivet</label>
+            <select id="layPattern" onchange="renderLayoutSim()">
+              <option value="single">Single Row (1 Baris)</option>
+              <option value="double">Double Row Inline (2 Baris Sejajar)</option>
+              <option value="zigzag" selected>Zig-Zag / Staggered (2 Baris)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Diameter Rivet</label>
+            <select id="layDia" onchange="renderLayoutSim()">
+              <option value="3">-3 (2.38 mm / 3/32")</option>
+              <option value="4" selected>-4 (3.18 mm / 1/8")</option>
+              <option value="5">-5 (3.97 mm / 5/32")</option>
+              <option value="6">-6 (4.76 mm / 3/16")</option>
+              <option value="8">-8 (6.35 mm / 1/4")</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 8px;">
+          <div>
+            <label class="field-label">Edge Distance (<span id="lblEdgeVal">7.0 mm</span>)</label>
+            <input type="range" id="layEdge" min="3" max="20" step="0.2" value="7.0" oninput="renderLayoutSim()" />
+          </div>
+          <div>
+            <label class="field-label">Rivet Pitch (<span id="lblPitchVal">12.0 mm</span>)</label>
+            <input type="range" id="layPitch" min="6" max="32" step="0.5" value="12.0" oninput="renderLayoutSim()" />
+          </div>
+        </div>
+
+        <div id="rowPitchWrap" style="margin-bottom: 10px;">
+          <label class="field-label">Transverse Row Pitch (<span id="lblRowPitchVal">9.5 mm</span>)</label>
+          <input type="range" id="layRowPitch" min="5" max="25" step="0.5" value="9.5" oninput="renderLayoutSim()" />
+        </div>
+
+        <div class="svg-stage" id="layoutSvgStage"></div>
+        <div id="layoutValidationList" style="margin-top: 10px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('decoder', this)">
+      <span class="nav-icon">&#9881;</span>
+      <span>DEKODER</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('ideal', this)">
+      <span class="nav-icon">&#128207;</span>
+      <span>PANJANG IDEAL</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('bucktail', this)">
+      <span class="nav-icon">&#128296;</span>
+      <span>BUCKTAIL</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('layout', this)">
+      <span class="nav-icon">&#9638;</span>
+      <span>LAYOUT 2D</span>
+    </button>
+  </nav>
+
+  <script>
+    // --- ENGINEERING DATABASE (AC 43.13-1B / MS / NAS) ---
+    const ALLOYS = {
+      A:  { name: "1100 Pure Alum", mark: "PLAIN", shearKSI: 10, icebox: false, desc: "Non-structural / fairings" },
+      B:  { name: "5056-H32 Magnesium", mark: "RAISED TIT", shearKSI: 28, icebox: false, desc: "Untuk struktur magnesium alloy" },
+      AD: { name: "2117-T4 Alum Alloy", mark: "DIMPLE", shearKSI: 30, icebox: false, desc: "Paling umum pada struktur pesawat" },
+      D:  { name: "2017-T4 Alum Alloy", mark: "RAISED CROSS", shearKSI: 38, icebox: true, desc: "Wajib heat-treat & simpan icebox" },
+      DD: { name: "2024-T31 High Shear", mark: "DOUBLE DASH", shearKSI: 41, icebox: true, desc: "High-strength; wajib icebox sebelum drive" },
+      E:  { name: "7050-T73 High Shear", mark: "TWO DIMPLES", shearKSI: 43, icebox: false, desc: "High-strength tanpa perlu icebox" },
+      M:  { name: "Monel (Ni-Cu)", mark: "RECESSED TRIANGLE", shearKSI: 49, icebox: false, desc: "Area temperatur tinggi / titanium / steel" }
+    };
+
+    const HEADS = {
+      MS20470: { name: "Universal Head", csk: false, headHFactor: 0.425 },
+      MS20426: { name: "100° Countersunk", csk: true, headHFactor: 0.42 },
+      NAS1097: { name: "100° Shear Csk (Reduced)", csk: true, headHFactor: 0.28 },
+      MS20615: { name: "Brazier / Modified Head", csk: false, headHFactor: 0.38 }
+    };
+
+    const DIAMETERS = {
+      3: { dash: 3, frac: '3/32"', inch: 3 / 32, mm: (3 / 32) * 25.4, drill: '#40 (2.49 mm / .098")' },
+      4: { dash: 4, frac: '1/8"',  inch: 4 / 32, mm: (4 / 32) * 25.4, drill: '#30 (3.26 mm / .1285")' },
+      5: { dash: 5, frac: '5/32"', inch: 5 / 32, mm: (5 / 32) * 25.4, drill: '#21 (4.04 mm / .159")' },
+      6: { dash: 6, frac: '3/16"', inch: 6 / 32, mm: (6 / 32) * 25.4, drill: '#10 (4.91 mm / .1935")' },
+      8: { dash: 8, frac: '1/4"',  inch: 8 / 32, mm: (8 / 32) * 25.4, drill: 'F (6.53 mm / .257")' }
+    };
+
+    let currentUnit = 'mm';
+    let visualState = 'before';
+    let recommendedDiaDash = 4;
+
+    function fmtLen(mmVal) {
+      if (currentUnit === 'mm') return mmVal.toFixed(2) + ' mm';
+      return (mmVal / 25.4).toFixed(3) + '"';
+    }
+
+    function fmtDual(mmVal) {
+      return `${mmVal.toFixed(2)} mm (${(mmVal / 25.4).toFixed(3)}")`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      showToast('Disalin: ' + txt);
+    }
+
+    function setUnit(u) {
+      const prev = currentUnit;
+      currentUnit = u;
+      document.getElementById('btnUnitMM').classList.toggle('active', u === 'mm');
+      document.getElementById('btnUnitIN').classList.toggle('active', u === 'in');
+      document.getElementById('idealUnitTag').textContent = 'SATUAN: ' + u.toUpperCase();
+      document.querySelectorAll('.unit-lbl').forEach(el => el.textContent = u);
+
+      // Convert active input values smoothly
+      if (prev !== u) {
+        const factor = u === 'in' ? (1 / 25.4) : 25.4;
+        const dec = u === 'in' ? 3 : 2;
+        ['thk1', 'thk2', 'thk3', 'btGrip'].forEach(id => {
+          const el = document.getElementById(id);
+          const v = parseFloat(el.value) || 0;
+          el.value = v === 0 ? 0 : (v * factor).toFixed(dec);
+          el.step = u === 'in' ? '0.005' : '0.05';
+        });
+      }
+
+      renderGaugePresets();
+      syncFromDropdowns();
+      calcIdealLength();
+      calcBucktail();
+      renderLayoutSim();
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btnEl.classList.add('active');
+    }
+
+    // Populate length dash dropdown (-2 to -16)
+    function initLengthDropdown() {
+      const sel = document.getElementById('decLen');
+      for (let d = 2; d <= 16; d++) {
+        const opt = document.createElement('option');
+        opt.value = d;
+        const inVal = (d / 16).toFixed(4);
+        const mmVal = ((d / 16) * 25.4).toFixed(2);
+        opt.textContent = `-${d} (${d}/16" | ${inVal}" | ${mmVal} mm)`;
+        if (d === 5) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    // --- TAB 1: DECODER LOGIC ---
+    function parseCodeInput() {
+      const raw = document.getElementById('decCodeInput').value.trim().toUpperCase();
+      const match = raw.match(/^(MS20470|MS20426|NAS1097|MS20615)(AD|DD|A|B|D|E|M)(\d+)-(\d+)$/);
+      if (match) {
+        document.getElementById('decHead').value = match[1];
+        document.getElementById('decAlloy').value = match[2];
+        if (DIAMETERS[match[3]]) document.getElementById('decDia').value = match[3];
+        if (parseInt(match[4]) >= 2 && parseInt(match[4]) <= 16) {
+          document.getElementById('decLen').value = parseInt(match[4]);
+        }
+        updateDecoderView();
+      }
+    }
+
+    function syncFromDropdowns() {
+      const h = document.getElementById('decHead').value;
+      const a = document.getElementById('decAlloy').value;
+      const d = document.getElementById('decDia').value;
+      const l = document.getElementById('decLen').value;
+      document.getElementById('decCodeInput').value = `${h}${a}${d}-${l}`;
+      updateDecoderView();
+    }
+
+    function updateDecoderView() {
+      const hCode = document.getElementById('decHead').value;
+      const aCode = document.getElementById('decAlloy').value;
+      const dDash = parseInt(document.getElementById('decDia').value);
+      const lDash = parseInt(document.getElementById('decLen').value);
+
+      const head = HEADS[hCode];
+      const alloy = ALLOYS[aCode];
+      const dia = DIAMETERS[dDash];
+
+      const lenInch = lDash / 16;
+      const lenMM = lenInch * 25.4;
+
+      // Ideal material grip thickness = L - 1.5D
+      const idealGripMM = Math.max(0, lenMM - 1.5 * dia.mm);
+      const minGripMM = Math.max(0, lenMM - 1.7 * dia.mm);
+      const maxGripMM = Math.max(0, lenMM - 1.3 * dia.mm);
+
+      // Single shear strength
+      const areaIn2 = Math.PI * Math.pow(dia.inch / 2, 2);
+      const shearLbs = Math.round(areaIn2 * alloy.shearKSI * 1000);
+      const shearKN = (shearLbs * 0.00444822).toFixed(2);
+
+      document.getElementById('decStdBadge').textContent = hCode;
+      document.getElementById('decMarkLabel').textContent = alloy.mark;
+      const hb = document.getElementById('decHeatBadge');
+      hb.textContent = alloy.icebox ? 'ICEBOX / HEAT-TREAT' : 'STANDARD DRIVE';
+      hb.className = 'badge ' + (alloy.icebox ? 'badge-warn' : 'badge-ok');
+
+      document.getElementById('decSpecsGrid').innerHTML = `
+        <div class="spec-item">
+          <div class="spec-k">Diameter Shank (-${dDash})</div>
+          <div class="spec-v">${fmtLen(dia.mm)}</div>
+          <div class="spec-sub">${dia.frac} (${dia.inch.toFixed(4)}")</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Panjang Rivet (-${lDash})</div>
+          <div class="spec-v">${fmtLen(lenMM)}</div>
+          <div class="spec-sub">${lDash}/16" (${lenInch.toFixed(4)}")</div>
+        </div>
+        <div class="spec-item" style="border-color: rgba(16, 185, 129, 0.5);">
+          <div class="spec-k" style="color:#34d399;">Ketebalan Barang Ideal</div>
+          <div class="spec-v" style="color:#6ee7b7;">${fmtLen(idealGripMM)}</div>
+          <div class="spec-sub">Aman: ${fmtLen(minGripMM)} – ${fmtLen(maxGripMM)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Mata Bor (Pilot Drill)</div>
+          <div class="spec-v">${dia.drill.split(' ')[0]}</div>
+          <div class="spec-sub">${dia.drill}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Single Shear Strength</div>
+          <div class="spec-v">${shearLbs} lbs</div>
+          <div class="spec-sub">${shearKN} kN (${alloy.shearKSI} ksi)</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Min Edge / Pitch</div>
+          <div class="spec-v">${fmtLen(dia.mm * 2)} / ${fmtLen(dia.mm * 3)}</div>
+          <div class="spec-sub">2.0D Edge / 3.0D Pitch</div>
+        </div>
+      `;
+
+      document.getElementById('decAlertSlot').innerHTML = alloy.icebox
+        ? `<div class="alert-box alert-warn"><strong>Perhatian Alloy ${aCode}:</strong> ${alloy.desc}. Rivet harus di-anneal/solution heat-treat dan disimpan di freezer (icebox) sebelum dipasang agar tidak retak saat di-buck.</div>`
+        : '';
+
+      renderDecoderSvg(head, aCode, alloy, lenMM, dia.mm);
+    }
+
+    function renderDecoderSvg(head, aCode, alloy, lenMM, diaMM) {
+      let markSvg = '';
+      if (aCode === 'AD') markSvg = `<circle cx="95" cy="95" r="7" fill="#090d16" stroke="#38bdf8" stroke-width="2"/>`;
+      else if (aCode === 'DD') markSvg = `<line x1="74" y1="88" x2="116" y2="88" stroke="#090d16" stroke-width="4"/><line x1="74" y1="102" x2="116" y2="102" stroke="#090d16" stroke-width="4"/>`;
+      else if (aCode === 'B') markSvg = `<circle cx="95" cy="95" r="6" fill="#f8fafc" stroke="#090d16" stroke-width="2"/>`;
+      else if (aCode === 'D') markSvg = `<path d="M95 76 V114 M76 95 H114" stroke="#f8fafc" stroke-width="4"/>`;
+      else if (aCode === 'E') markSvg = `<circle cx="83" cy="95" r="5" fill="#090d16"/><circle cx="107" cy="95" r="5" fill="#090d16"/>`;
+      else if (aCode === 'M') markSvg = `<polygon points="95,82 83,104 107,104" fill="none" stroke="#090d16" stroke-width="3"/>`;
+
+      const sideHead = head.csk
+        ? `<polygon points="225,52 335,52 300,82 260,82" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/>`
+        : `<path d="M232,82 C232,46 328,46 328,82 Z" fill="#cbd5e1" stroke="#f8fafc" stroke-width="2"/>`;
+
+      const measureTopY = head.csk ? 52 : 82;
+
+      document.getElementById('decSvgStage').innerHTML = `
+        <svg viewBox="0 0 420 185">
+          <text x="95" y="24" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">TOP HEAD VIEW</text>
+          <circle cx="95" cy="95" r="44" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2.5"/>
+          ${markSvg}
+          <text x="95" y="162" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold">${alloy.mark}</text>
+
+          <line x1="185" y1="20" x2="185" y2="165" stroke="#1e293b" stroke-dasharray="4 4"/>
+
+          <text x="295" y="24" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">${head.csk ? 'OVERALL LENGTH (CSK)' : 'UNDER-HEAD LENGTH'}</text>
+          ${sideHead}
+          <rect x="260" y="82" width="40" height="72" rx="3" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/>
+
+          <!-- Dimension line -->
+          <line x1="352" y1="${measureTopY}" x2="352" y2="154" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="335" y1="${measureTopY}" x2="360" y2="${measureTopY}" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="300" y1="154" x2="360" y2="154" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="366" y="${(measureTopY + 154) / 2 + 4}" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">L = ${fmtLen(lenMM)}</text>
+        </svg>
+      `;
+    }
+
+    // --- TAB 2: PANJANG IDEAL BERDASARKAN KETEBALAN BARANG ---
+    const GAUGE_LIST_MM = [0.63, 0.81, 1.02, 1.27, 1.60, 2.03, 2.54, 3.18];
+
+    function renderGaugePresets() {
+      const box = document.getElementById('gaugePresets');
+      box.innerHTML = '';
+      GAUGE_LIST_MM.forEach(mm => {
+        const btn = document.createElement('button');
+        btn.className = 'chip';
+        btn.textContent = currentUnit === 'mm' ? `${mm.toFixed(2)} mm` : `.${Math.round((mm / 25.4) * 1000).toString().padStart(3, '0')}"`;
+        btn.onclick = () => {
+          const val = currentUnit === 'mm' ? mm.toFixed(2) : (mm / 25.4).toFixed(3);
+          const t1 = document.getElementById('thk1');
+          const t2 = document.getElementById('thk2');
+          if (!t1.dataset.toggleNext || t1.dataset.toggleNext === '1') {
+            t1.value = val;
+            t1.dataset.toggleNext = '2';
+          } else {
+            t2.value = val;
+            t1.dataset.toggleNext = '1';
+          }
+          calcIdealLength();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function applyRecommendedDia() {
+      document.getElementById('idealDia').value = recommendedDiaDash;
+      calcIdealLength();
+      showToast('Diameter diatur ke -' + recommendedDiaDash);
+    }
+
+    function setRivetVisualState(st) {
+      visualState = st;
+      document.getElementById('btnStateBefore').classList.toggle('active', st === 'before');
+      document.getElementById('btnStateAfter').classList.toggle('active', st === 'after');
+      calcIdealLength();
+    }
+
+    function calcIdealLength() {
+      const mult = currentUnit === 'mm' ? 1 : 25.4;
+      const t1MM = (parseFloat(document.getElementById('thk1').value) || 0) * mult;
+      const t2MM = (parseFloat(document.getElementById('thk2').value) || 0) * mult;
+      const t3MM = (parseFloat(document.getElementById('thk3').value) || 0) * mult;
+      const sealantMM = document.getElementById('sealantCheck').checked ? 0.13 : 0;
+
+      const totalGripMM = t1MM + t2MM + t3MM + sealantMM;
+      const maxSheetMM = Math.max(t1MM, t2MM, t3MM);
+
+      // AC 43.13-1B Rule: D >= 3 * thickest sheet
+      const minDiaReqMM = maxSheetMM * 3;
+      let recDash = 3;
+      for (const k of [3, 4, 5, 6, 8]) {
+        if (DIAMETERS[k].mm >= minDiaReqMM) { recDash = k; break; }
+        recDash = 8;
+      }
+      recommendedDiaDash = recDash;
+      document.getElementById('diaRecText').textContent =
+        `Pelat tertebal ${fmtLen(maxSheetMM)} → Rekomendasi Min. Diameter: -${recDash} (${DIAMETERS[recDash].frac})`;
+
+      const headCode = document.getElementById('idealHead').value;
+      const diaDash = parseInt(document.getElementById('idealDia').value);
+      const dia = DIAMETERS[diaDash];
+
+      // Required exact length = Total Grip + 1.5D
+      const reqLenMM = totalGripMM + 1.5 * dia.mm;
+      const reqLenInch = reqLenMM / 25.4;
+
+      // Nearest standard 1/16" dash (round up if > 1.35D bucktail, else nearest)
+      let idealDash = Math.ceil(reqLenInch * 16);
+      const lowerDash = Math.max(2, idealDash - 1);
+      const lowerLenMM = (lowerDash / 16) * 25.4;
+      if ((lowerLenMM - totalGripMM) / dia.mm >= 1.40) {
+        idealDash = lowerDash;
+      }
+      idealDash = Math.max(2, idealDash);
+
+      const stdLenInch = idealDash / 16;
+      const stdLenMM = stdLenInch * 25.4;
+      const bucktailMM = stdLenMM - totalGripMM;
+      const buckRatio = bucktailMM / dia.mm;
+
+      const pn = `${headCode}AD${diaDash}-${idealDash}`;
+      document.getElementById('idealPartNumber').textContent = pn;
+
+      const badge = document.getElementById('idealBuckRatioBadge');
+      if (buckRatio >= 1.35 && buckRatio <= 1.70) {
+        badge.textContent = `${buckRatio.toFixed(2)}D — OPTIMAL`;
+        badge.className = 'badge badge-ok';
+      } else if (buckRatio < 1.35) {
+        badge.textContent = `${buckRatio.toFixed(2)}D — PENDEK`;
+        badge.className = 'badge badge-err';
+      } else {
+        badge.textContent = `${buckRatio.toFixed(2)}D — PANJANG`;
+        badge.className = 'badge badge-warn';
+      }
+
+      document.getElementById('idealHeroStats').innerHTML = `
+        <div class="spec-item">
+          <div class="spec-k">Total Ketebalan Barang</div>
+          <div class="spec-v">${fmtLen(totalGripMM)}</div>
+          <div class="spec-sub">${fmtDual(totalGripMM)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Panjang Ideal Hitungan</div>
+          <div class="spec-v">${fmtLen(reqLenMM)}</div>
+          <div class="spec-sub">Grip + 1.5D (${fmtLen(1.5 * dia.mm)})</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Panjang Standar (-${idealDash})</div>
+          <div class="spec-v">${fmtLen(stdLenMM)}</div>
+          <div class="spec-sub">${idealDash}/16" (${stdLenInch.toFixed(4)}")</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Sisa Bucktail Aktual</div>
+          <div class="spec-v">${fmtLen(bucktailMM)} (${buckRatio.toFixed(2)}D)</div>
+          <div class="spec-sub">Shop Head Min Ø ${fmtLen(dia.mm * 1.5)}</div>
+        </div>
+      `;
+
+      // Knife-Edge Alert for Countersunk MS20426
+      let alertsHtml = '';
+      if (headCode === 'MS20426') {
+        const cskDepthMM = dia.mm * 0.42;
+        if (t1MM > 0 && t1MM < cskDepthMM) {
+          alertsHtml += `<div class="alert-box alert-danger"><strong>KNIFE-EDGE ALERT!</strong> Tebal Layer 1 (${fmtLen(t1MM)}) lebih tipis dari kedalaman kepala countersunk MS20426 (${fmtLen(cskDepthMM)}). Gunakan dimpling atau beralih ke MS20470 / NAS1097.</div>`;
+        }
+      }
+      document.getElementById('idealAlerts').innerHTML = alertsHtml;
+
+      // 3-Way Dash Comparison (-1, Ideal, +1)
+      const compDashes = [Math.max(2, idealDash - 1), idealDash, idealDash + 1];
+      document.getElementById('dashComparisonGrid').innerHTML = compDashes.map((d, idx) => {
+        const lMM = (d / 16) * 25.4;
+        const r = (lMM - totalGripMM) / dia.mm;
+        let status = 'OPTIMAL';
+        let color = '#34d399';
+        if (r < 1.3) { status = 'TOO SHORT'; color = '#fb7185'; }
+        else if (r > 1.75) { status = 'TOO LONG'; color = '#fbbf24'; }
+        return `
+          <div class="dash-comp ${idx === 1 ? 'ideal' : ''}">
+            <div style="font-family:var(--mono); font-size:12px; font-weight:800; color:#f8fafc;">Dash -${d}</div>
+            <div style="font-family:var(--mono); font-size:11px; color:#94a3b8; margin:2px 0;">${fmtLen(lMM)}</div>
+            <div style="font-family:var(--mono); font-size:12px; font-weight:700; color:${color};">${r.toFixed(2)}D</div>
+            <div style="font-family:var(--mono); font-size:9px; color:${color}; margin-top:2px;">${status}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Cross-Section SVG Visualizer
+      renderCrossSectionSvg(headCode, t1MM, t2MM, t3MM, dia.mm, stdLenMM, bucktailMM);
+
+      // Reference Matrix Table (-2 to -12)
+      let rowsHtml = '';
+      for (let d = 2; d <= 12; d++) {
+        const lIn = d / 16;
+        const lMM = lIn * 25.4;
+        const gIdeal = Math.max(0, lMM - 1.5 * dia.mm);
+        const gMin = Math.max(0, lMM - 1.7 * dia.mm);
+        const gMax = Math.max(0, lMM - 1.3 * dia.mm);
+        const isSel = d === idealDash;
+        rowsHtml += `
+          <tr class="${isSel ? 'row-highlight' : ''}">
+            <td>-${d} ${isSel ? '★' : ''}</td>
+            <td>${fmtLen(lMM)} (${d}/16")</td>
+            <td>${fmtLen(gIdeal)}</td>
+            <td>${fmtLen(gMin)} – ${fmtLen(gMax)}</td>
+          </tr>
+        `;
+      }
+      document.getElementById('idealMatrixBody').innerHTML = rowsHtml;
+    }
+
+    function renderCrossSectionSvg(headCode, t1, t2, t3, diaMM, lenMM, buckMM) {
+      const scale = 14; // px per mm
+      const h1 = Math.max(8, Math.min(34, t1 * scale));
+      const h2 = Math.max(8, Math.min(34, t2 * scale));
+      const h3 = t3 > 0 ? Math.max(6, Math.min(28, t3 * scale)) : 0;
+      const totalH = h1 + h2 + h3;
+      const topY = 58;
+      const botY = topY + totalH;
+      const shankW = Math.max(18, Math.min(44, diaMM * 7.5));
+      const cx = 210;
+      const buckH = Math.max(8, Math.min(48, Math.max(0, buckMM) * scale));
+
+      const headSvg = headCode === 'MS20426'
+        ? `<polygon points="${cx - shankW * 0.9},${topY} ${cx + shankW * 0.9},${topY} ${cx + shankW / 2},${topY + Math.min(h1, 14)} ${cx - shankW / 2},${topY + Math.min(h1, 14)}" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>`
+        : `<path d="M${cx - shankW * 0.85},${topY} C${cx - shankW * 0.85},${topY - 22} ${cx + shankW * 0.85},${topY - 22} ${cx + shankW * 0.85},${topY} Z" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>`;
+
+      const bottomRivetSvg = visualState === 'before'
+        ? `<rect x="${cx - shankW / 2}" y="${topY}" width="${shankW}" height="${totalH + buckH}" rx="2" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.5"/>
+           <line x1="${cx + shankW / 2 + 12}" y1="${botY}" x2="${cx + shankW / 2 + 12}" y2="${botY + buckH}" stroke="#f59e0b" stroke-width="2"/>
+           <text x="${cx + shankW / 2 + 20}" y="${botY + buckH / 2 + 4}" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold">Bucktail: ${fmtLen(Math.max(0, buckMM))}</text>`
+        : `<rect x="${cx - shankW / 2}" y="${topY}" width="${shankW}" height="${totalH}" fill="#cbd5e1"/>
+           <rect x="${cx - shankW * 0.78}" y="${botY}" width="${shankW * 1.56}" height="${Math.max(10, shankW * 0.5)}" rx="5" fill="#34d399" stroke="#ecfdf5" stroke-width="1.5"/>
+           <text x="${cx + shankW * 0.78 + 14}" y="${botY + 14}" fill="#34d399" font-family="monospace" font-size="11" font-weight="bold">Shop Head Ø 1.5D–1.75D</text>`;
+
+      document.getElementById('idealCrossSvg').innerHTML = `
+        <svg viewBox="0 0 420 215">
+          <!-- Sheet Layers -->
+          <rect x="65" y="${topY}" width="290" height="${h1}" fill="#334155" stroke="#64748b"/>
+          <text x="72" y="${topY + h1 / 2 + 4}" fill="#cbd5e1" font-family="monospace" font-size="10">L1: ${fmtLen(t1)}</text>
+
+          <rect x="65" y="${topY + h1}" width="290" height="${h2}" fill="#1e293b" stroke="#64748b"/>
+          <text x="72" y="${topY + h1 + h2 / 2 + 4}" fill="#cbd5e1" font-family="monospace" font-size="10">L2: ${fmtLen(t2)}</text>
+
+          ${t3 > 0 ? `<rect x="65" y="${topY + h1 + h2}" width="290" height="${h3}" fill="#0f172a" stroke="#64748b"/>
+          <text x="72" y="${topY + h1 + h2 + h3 / 2 + 4}" fill="#cbd5e1" font-family="monospace" font-size="10">L3: ${fmtLen(t3)}</text>` : ''}
+
+          <!-- Rivet -->
+          ${bottomRivetSvg}
+          ${headSvg}
+
+          <!-- Total Grip Callout -->
+          <line x1="48" y1="${topY}" x2="48" y2="${botY}" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="42" y1="${topY}" x2="56" y2="${topY}" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="42" y1="${botY}" x2="56" y2="${botY}" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="210" y="202" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Total Grip: ${fmtLen(t1 + t2 + t3)} | Rivet Length: ${fmtLen(lenMM)}</text>
+        </svg>
+      `;
+    }
+
+    // --- TAB 3: KALKULATOR BUCKTAIL ---
+    function calcBucktail() {
+      const mult = currentUnit === 'mm' ? 1 : 25.4;
+      const gripMM = (parseFloat(document.getElementById('btGrip').value) || 0) * mult;
+      const diaDash = parseInt(document.getElementById('btDia').value);
+      const dia = DIAMETERS[diaDash];
+
+      const buckAllowMM = 1.5 * dia.mm;
+      const totalReqMM = gripMM + buckAllowMM;
+      const reqDash = Math.max(2, Math.ceil((totalReqMM / 25.4) * 16));
+      const stdLenMM = (reqDash / 16) * 25.4;
+
+      document.getElementById('btResultsGrid').innerHTML = `
+        <div class="spec-item">
+          <div class="spec-k">Bucktail Allowance (1.5D)</div>
+          <div class="spec-v">${fmtLen(buckAllowMM)}</div>
+          <div class="spec-sub">1.5 × ${fmtLen(dia.mm)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Total Panjang Hitungan</div>
+          <div class="spec-v">${fmtLen(totalReqMM)}</div>
+          <div class="spec-sub">${(totalReqMM / 25.4).toFixed(4)}"</div>
+        </div>
+        <div class="spec-item" style="border-color: rgba(245, 158, 11, 0.5);">
+          <div class="spec-k" style="color:#fbbf24;">Dash Number Terdekat</div>
+          <div class="spec-v" style="color:#fbbf24;">-${reqDash} (${reqDash}/16")</div>
+          <div class="spec-sub">Panjang Aktual: ${fmtLen(stdLenMM)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Sisa Tonjolan Aktual</div>
+          <div class="spec-v">${fmtLen(stdLenMM - gripMM)}</div>
+          <div class="spec-sub">${((stdLenMM - gripMM) / dia.mm).toFixed(2)}D</div>
+        </div>
+      `;
+
+      document.getElementById('btShopHeadGrid').innerHTML = `
+        <div class="spec-item">
+          <div class="spec-k">Diameter Shop Head Min (1.5D)</div>
+          <div class="spec-v" style="color:#34d399;">${fmtLen(dia.mm * 1.5)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Diameter Shop Head Max (1.75D)</div>
+          <div class="spec-v" style="color:#38bdf8;">${fmtLen(dia.mm * 1.75)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Tinggi Shop Head Min (0.5D)</div>
+          <div class="spec-v" style="color:#fbbf24;">${fmtLen(dia.mm * 0.5)}</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-k">Mata Bor Rekomendasi</div>
+          <div class="spec-v">${dia.drill.split(' ')[0]}</div>
+        </div>
+      `;
+    }
+
+    // --- TAB 4: SIMULATOR LAYOUT 2D ---
+    function renderLayoutSim() {
+      const pattern = document.getElementById('layPattern').value;
+      const diaDash = parseInt(document.getElementById('layDia').value);
+      const dia = DIAMETERS[diaDash];
+
+      const edgeMM = parseFloat(document.getElementById('layEdge').value);
+      const pitchMM = parseFloat(document.getElementById('layPitch').value);
+      const rowPitchMM = parseFloat(document.getElementById('layRowPitch').value);
+
+      document.getElementById('lblEdgeVal').textContent = fmtLen(edgeMM);
+      document.getElementById('lblPitchVal').textContent = fmtLen(pitchMM);
+      document.getElementById('lblRowPitchVal').textContent = fmtLen(rowPitchMM);
+      document.getElementById('rowPitchWrap').style.display = pattern === 'single' ? 'none' : 'block';
+
+      const edgeRatio = edgeMM / dia.mm;
+      const pitchRatio = pitchMM / dia.mm;
+      const rowRatio = rowPitchMM / dia.mm;
+
+      const edgeOk = edgeRatio >= 2.0;
+      const pitchOk = pitchRatio >= 3.0;
+      const minRowReq = pattern === 'zigzag' ? 2.5 : 3.0;
+      const rowOk = pattern === 'single' ? true : (rowRatio >= minRowReq);
+      const allOk = edgeOk && pitchOk && rowOk;
+
+      const statusBadge = document.getElementById('layoutStatusBadge');
+      statusBadge.textContent = allOk ? 'STANDAR AC 43.13 OK' : 'JARAK KURANG!';
+      statusBadge.className = 'badge ' + (allOk ? 'badge-ok' : 'badge-err');
+
+      // Draw SVG blueprint
+      const pxPerMM = 9.5;
+      const rPx = Math.max(6, (dia.mm / 2) * pxPerMM);
+      const ePx = edgeMM * pxPerMM;
+      const pPx = pitchMM * pxPerMM;
+      const rpPx = rowPitchMM * pxPerMM;
+
+      const startX = 30;
+      const startY = 26;
+      const plateW = 360;
+      const plateH = pattern === 'single' ? 140 : 175;
+
+      let rivetsSvg = '';
+      const count = 4;
+      for (let i = 0; i < count; i++) {
+        const cx = startX + ePx + i * pPx;
+        if (cx < startX + plateW - 12) {
+          rivetsSvg += `<circle cx="${cx}" cy="${startY + ePx}" r="${rPx}" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.5"/>`;
+          rivetsSvg += `<circle cx="${cx}" cy="${startY + ePx}" r="2" fill="#090d16"/>`;
+        }
+        if (pattern !== 'single') {
+          const offset = pattern === 'zigzag' ? pPx / 2 : 0;
+          const cx2 = cx + offset;
+          const cy2 = startY + ePx + rpPx;
+          if (cx2 < startX + plateW - 12 && cy2 < startY + plateH - 10) {
+            rivetsSvg += `<circle cx="${cx2}" cy="${cy2}" r="${rPx}" fill="#fbbf24" stroke="#f8fafc" stroke-width="1.5"/>`;
+            rivetsSvg += `<circle cx="${cx2}" cy="${cy2}" r="2" fill="#090d16"/>`;
+          }
+        }
+      }
+
+      document.getElementById('layoutSvgStage').innerHTML = `
+        <svg viewBox="0 0 420 220">
+          <!-- Aluminum Sheet -->
+          <rect x="${startX}" y="${startY}" width="${plateW}" height="${plateH}" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+          <!-- Edge Distance Guide Zone -->
+          <line x1="${startX + ePx}" y1="${startY}" x2="${startX + ePx}" y2="${startY + plateH}" stroke="${edgeOk ? '#10b981' : '#f43f5e'}" stroke-dasharray="4 3"/>
+          <line x1="${startX}" y1="${startY + ePx}" x2="${startX + plateW}" y2="${startY + ePx}" stroke="${edgeOk ? '#10b981' : '#f43f5e'}" stroke-dasharray="4 3"/>
+          ${rivetsSvg}
+          <text x="210" y="214" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">
+            Edge: ${edgeRatio.toFixed(2)}D (Min 2.0D) | Pitch: ${pitchRatio.toFixed(2)}D (Min 3.0D)
+          </text>
+        </svg>
+      `;
+
+      document.getElementById('layoutValidationList').innerHTML = `
+        <div class="spec-grid">
+          <div class="spec-item" style="border-color:${edgeOk ? 'rgba(16,185,129,0.5)' : 'rgba(244,63,94,0.6)'};">
+            <div class="spec-k">Edge Distance (Min 2.0D)</div>
+            <div class="spec-v" style="color:${edgeOk ? '#34d399' : '#fb7185'};">${edgeRatio.toFixed(2)}D (${fmtLen(edgeMM)})</div>
+            <div class="spec-sub">Min: ${fmtLen(dia.mm * 2)}</div>
+          </div>
+          <div class="spec-item" style="border-color:${pitchOk ? 'rgba(16,185,129,0.5)' : 'rgba(244,63,94,0.6)'};">
+            <div class="spec-k">Rivet Pitch (Min 3.0D)</div>
+            <div class="spec-v" style="color:${pitchOk ? '#34d399' : '#fb7185'};">${pitchRatio.toFixed(2)}D (${fmtLen(pitchMM)})</div>
+            <div class="spec-sub">Min: ${fmtLen(dia.mm * 3)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot
+    initLengthDropdown();
+    renderGaugePresets();
+    syncFromDropdowns();
+    calcIdealLength();
+    calcBucktail();
+    renderLayoutSim();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
