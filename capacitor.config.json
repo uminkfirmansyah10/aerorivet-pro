@@ -1,9 +1,8 @@
 {
-  "appId": "com.aerorivet.pro",
-  "appName": "AeroRivet Pro",
-  "webDir": "www",
-  "bundledWebRuntime": false,
-  "android": {
-    "backgroundColor": "#090d16"
+  "appId": "com.cn235.aeroinspector",
+  "appName": "CN235",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
   }
 }
