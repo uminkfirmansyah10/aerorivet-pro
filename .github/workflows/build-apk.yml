@@ -1,4 +1,4 @@
-name: Build Capacitor Android APK
+name: Build CN235 Android APK
 
 on:
   push:
@@ -26,7 +26,7 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install Dependencies
+      - name: Install Capacitor Dependencies
         run: |
           if [ -f "package.json" ]; then
             npm install
@@ -35,17 +35,29 @@ jobs:
             npm install @capacitor/core @capacitor/cli @capacitor/android
           fi
 
-      - name: Initialize & Sync Capacitor Android
+      - name: Sync Capacitor & Configure CN235 App
         run: |
           if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
             WEB_DIR="public"
             [ -d "www" ] && WEB_DIR="www"
-            npx cap init "AeroCAD ISO-E" "com.aerocad.isoe" --web-dir="$WEB_DIR"
+            npx cap init "CN235" "com.cn235.aeroinspector" --web-dir="$WEB_DIR"
           fi
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Ensure Camera Permission & CN235 App Name in Android
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          STRINGS="android/app/src/main/res/values/strings.xml"
+          if [ -f "$MANIFEST" ] && ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <application|' "$MANIFEST"
+          fi
+          if [ -f "$STRINGS" ]; then
+            sed -i 's|<string name="app_name">.*</string>|<string name="app_name">CN235</string>|g' "$STRINGS"
+            sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">CN235</string>|g' "$STRINGS"
+          fi
 
       - name: Build Debug APK
         working-directory: android
@@ -53,9 +65,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Upload CN235 APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AeroCAD-ISO-E-Debug-APK
+          name: CN235-AeroInspector-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
