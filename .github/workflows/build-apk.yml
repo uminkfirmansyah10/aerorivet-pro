@@ -1,11 +1,11 @@
 name: Build CN235 Android APK
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
       - master
-  workflow_dispatch:
 
 jobs:
   build-apk:
@@ -47,17 +47,73 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Ensure Camera Permission & CN235 App Name in Android
+      - name: Inject Native Android Camera Permissions & WebView Bridge
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           STRINGS="android/app/src/main/res/values/strings.xml"
+          MAIN_ACT="android/app/src/main/java/com/cn235/aeroinspector/MainActivity.java"
+
           if [ -f "$MANIFEST" ] && ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
-            sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <application|' "$MANIFEST"
+            sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />\n    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />\n    <application|' "$MANIFEST"
           fi
+
           if [ -f "$STRINGS" ]; then
             sed -i 's|<string name="app_name">.*</string>|<string name="app_name">CN235</string>|g' "$STRINGS"
             sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">CN235</string>|g' "$STRINGS"
           fi
+
+          mkdir -p "$(dirname "$MAIN_ACT")"
+          cat << 'EOF' > "$MAIN_ACT"
+          package com.cn235.aeroinspector;
+
+          import android.Manifest;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
+          import android.webkit.PermissionRequest;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.BridgeWebChromeClient;
+
+          public class MainActivity extends BridgeActivity {
+              private static final int CAMERA_PERMISSION_REQUEST_CODE = 1001;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                          != PackageManager.PERMISSION_GRANTED) {
+                      ActivityCompat.requestPermissions(
+                          this,
+                          new String[]{Manifest.permission.CAMERA},
+                          CAMERA_PERMISSION_REQUEST_CODE
+                      );
+                  }
+
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().setWebChromeClient(new BridgeWebChromeClient(this.bridge) {
+                          @Override
+                          public void onPermissionRequest(final PermissionRequest request) {
+                              runOnUiThread(() -> {
+                                  if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.CAMERA)
+                                          == PackageManager.PERMISSION_GRANTED) {
+                                      request.grant(request.getResources());
+                                  } else {
+                                      ActivityCompat.requestPermissions(
+                                          MainActivity.this,
+                                          new String[]{Manifest.permission.CAMERA},
+                                          CAMERA_PERMISSION_REQUEST_CODE
+                                      );
+                                      super.onPermissionRequest(request);
+                                  }
+                              });
+                          }
+                      });
+                  }
+              }
+          }
+          EOF
 
       - name: Build Debug APK
         working-directory: android
