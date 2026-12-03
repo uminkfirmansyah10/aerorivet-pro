@@ -1,8 +1,23 @@
 {
-  "appId": "com.cn235.aeroinspector",
-  "appName": "CN235",
-  "webDir": "public",
+  "appId": "id.co.indonesianaerospace.cn235.aeroinspector",
+  "appName": "CN235 AeroInspector",
+  "webDir": "www",
+  "bundledWebRuntime": false,
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "Camera": {
+      "permissions": [
+        "camera",
+        "photos"
+      ]
+    }
   }
 }
