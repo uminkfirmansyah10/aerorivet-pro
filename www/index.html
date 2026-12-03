@@ -2,1593 +2,313 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CN235 — Aerospace Rivet & ISO-E Inspector</title>
-  <style>
-    :root {
-      --bg-base: #06090e;
-      --bg-panel: rgba(13, 19, 29, 0.90);
-      --bg-card: rgba(20, 29, 43, 0.92);
-      --border: #28374d;
-      --border-bright: #3b5272;
-      --accent-red: #e63946;
-      --accent-cyan: #00d4ff;
-      --accent-green: #10b981;
-      --accent-amber: #f59e0b;
-      --text-main: #f8fafc;
-      --text-dim: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* Background Pesawat CN235 Blueprint Watermark */
-    .cn235-bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(0, 212, 255, 0.08) 0%, rgba(6, 9, 14, 0.96) 72%),
-        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cn235-bg-layer svg {
-      width: 96%;
-      max-width: 820px;
-      height: auto;
-      opacity: 0.17;
-      filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.25));
-    }
-
-    /* App Outer Border & Header CN235 */
-    .app-frame {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      border: 2px solid var(--border-bright);
-    }
-
-    header {
-      background: linear-gradient(90deg, #0b121d 0%, #152236 50%, #0b121d 100%);
-      border-bottom: 2px solid var(--accent-red);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .brand-cn235 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cn235-badge {
-      background: var(--accent-red);
-      color: #fff;
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 1.2px;
-      padding: 3px 9px;
-      border-radius: 4px;
-      border: 1px solid #ff8fa3;
-      box-shadow: 0 0 10px rgba(230, 57, 70, 0.45);
-    }
-
-    .brand-sub {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-sub strong {
-      font-size: 12px;
-      color: #fff;
-      letter-spacing: 0.4px;
-    }
-
-    .brand-sub span {
-      font-size: 10px;
-      color: var(--accent-cyan);
-    }
-
-    /* Navigasi Tab Utama */
-    .main-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: #0a0f17;
-      border-bottom: 1px solid var(--border);
-      flex-shrink: 0;
-    }
-
-    .tab-btn {
-      background: transparent;
-      color: var(--text-dim);
-      border: none;
-      border-bottom: 3px solid transparent;
-      padding: 9px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: 0.15s;
-    }
-
-    .tab-btn.active {
-      color: #fff;
-      background: rgba(0, 212, 255, 0.08);
-      border-bottom-color: var(--accent-cyan);
-    }
-
-    .tab-panel {
-      display: none;
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    /* Kartu & Komponen Form */
-    .card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 11px;
-      backdrop-filter: blur(4px);
-    }
-
-    .card-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent-cyan);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 0 0 8px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field.full {
-      grid-column: 1 / -1;
-    }
-
-    .field label {
-      font-size: 11px;
-      color: var(--text-dim);
-      font-weight: 600;
-    }
-
-    .field input, .field select {
-      background: #080c12;
-      color: #fff;
-      border: 1px solid var(--border-bright);
-      border-radius: 6px;
-      padding: 8px 9px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: monospace;
-      width: 100%;
-    }
-
-    .pcs-stepper {
-      display: flex;
-      gap: 4px;
-    }
-
-    .step-btn {
-      background: #1a2536;
-      color: #fff;
-      border: 1px solid var(--border-bright);
-      border-radius: 6px;
-      width: 38px;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .step-btn:active {
-      background: var(--accent-cyan);
-      color: #000;
-    }
-
-    /* Spec Bar Dash Rivet */
-    .spec-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-top: 8px;
-      background: #080d14;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px;
-      text-align: center;
-    }
-
-    .spec-item span {
-      display: block;
-      font-size: 9px;
-      color: var(--text-dim);
-    }
-
-    .spec-item strong {
-      font-size: 11px;
-      color: var(--accent-amber);
-    }
-
-    /* Hasil Kalkulator Rivet */
-    .result-hero {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .metric-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-bright);
-      border-radius: 6px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    .metric-box small {
-      display: block;
-      font-size: 10px;
-      color: var(--text-dim);
-    }
-
-    .metric-box .val {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--accent-cyan);
-      margin-top: 2px;
-    }
-
-    .metric-box .sub {
-      font-size: 10px;
-      color: #cbd5e1;
-    }
-
-    .status-pill {
-      padding: 8px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-
-    .status-pass {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid var(--accent-green);
-      color: #6ee7b7;
-    }
-
-    .status-warn {
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--accent-amber);
-      color: #fcd34d;
-    }
-
-    .status-fail {
-      background: rgba(230, 57, 70, 0.18);
-      border: 1px solid var(--accent-red);
-      color: #fda4af;
-    }
-
-    #rivetStripCanvas {
-      width: 100%;
-      height: 135px;
-      background: #060a10;
-      border: 1px solid var(--border-bright);
-      border-radius: 6px;
-      display: block;
-    }
-
-    .coord-table-wrap {
-      max-height: 185px;
-      overflow-y: auto;
-      margin-top: 8px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11px;
-    }
-
-    th, td {
-      padding: 6px 8px;
-      border-bottom: 1px solid #1c2738;
-      text-align: left;
-    }
-
-    th {
-      background: #0f1724;
-      color: var(--accent-cyan);
-      position: sticky;
-      top: 0;
-    }
-
-    /* Kamera Viewport (Auto Edge Distance & ISO-E Blueprint) */
-    .cam-stage {
-      position: relative;
-      width: 100%;
-      height: 330px;
-      background: #04070b;
-      border: 2px solid var(--border-bright);
-      border-radius: 8px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .cam-stage video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cam-stage canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .cam-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .btn {
-      background: #182334;
-      color: #fff;
-      border: 1px solid var(--border-bright);
-      border-radius: 6px;
-      padding: 7px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-primary {
-      background: var(--accent-red);
-      border-color: #ff758f;
-    }
-
-    .btn-cyan {
-      background: #0c3547;
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
-
-    .btn-green {
-      background: #0d3b2e;
-      border-color: var(--accent-green);
-      color: #6ee7b7;
-    }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 6px;
-    }
-
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent-cyan);
-    }
-
-    /* ISO-E Zone Buttons */
-    .iso-zone-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .zone-btn {
-      background: #121b29;
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 6px 4px;
-      border-radius: 5px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .zone-btn.active {
-      background: var(--accent-cyan);
-      color: #041017;
-      border-color: var(--accent-cyan);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b111a" />
+  <title>CN235 AeroInspector</title>
+  <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="badge-aircraft">CN235</span>
+      <div>
+        <h1>AeroInspector</h1>
+        <p class="subtitle">Aircraft Structure &amp; Fastener HUD</p>
+      </div>
+    </div>
+    <div class="cam-pill" id="globalCamBadge" title="Status Kamera">
+      <span class="dot" id="globalCamDot"></span>
+      <span id="globalCamLabel">CAM: STANDBY</span>
+    </div>
+  </header>
 
-  <!-- Background Teknis Pesawat CN235 -->
-  <div class="cn235-bg-layer" aria-hidden="true">
-    <svg viewBox="0 0 900 420" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Garis Station & Waterline CN235 -->
-      <line x1="20" y1="215" x2="880" y2="215" stroke="#00d4ff" stroke-width="1" stroke-dasharray="10 6"/>
-      <line x1="450" y1="15" x2="450" y2="405" stroke="#00d4ff" stroke-width="1" stroke-dasharray="10 6"/>
-      <text x="28" y="208" fill="#00d4ff" font-family="monospace" font-size="11">WL 100.0 — CN235 DATUM LINE</text>
-      <text x="690" y="395" fill="#00d4ff" font-family="monospace" font-size="11">CASA / IPTN CN235-220</text>
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" data-tab="tab-edge" role="tab" aria-selected="true">
+      <span class="tab-icon">◎</span>
+      <span>Edge Distance</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-isoe" role="tab" aria-selected="false">
+      <span class="tab-icon">◫</span>
+      <span>Proyeksi ISO-E</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-rivet" role="tab" aria-selected="false">
+      <span class="tab-icon">⚙</span>
+      <span>Rivet CN235</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-diag" role="tab" aria-selected="false">
+      <span class="tab-icon">⚡</span>
+      <span>Kamera &amp; Izin</span>
+    </button>
+  </nav>
 
-      <!-- Tampak Samping Pesawat CN235 (High-Wing, Twin Turboprop, Rear Ramp, Dorsal Fin) -->
-      <!-- Fuselage & Nose Radome -->
-      <path d="M 85 215 C 85 194, 112 182, 148 176 L 195 154 L 545 154 L 775 182 L 820 186 L 820 198 L 745 212 L 645 236 L 165 236 C 115 236, 85 228, 85 215 Z"
-            stroke="#38bdf8" stroke-width="2.4" fill="rgba(0,212,255,0.03)"/>
-      <!-- Cockpit Windows CN235 -->
-      <path d="M 142 177 L 175 161 L 192 161 L 192 178 Z" stroke="#38bdf8" stroke-width="1.8"/>
-      <line x1="166" y1="165" x2="166" y2="178" stroke="#38bdf8" stroke-width="1.5"/>
-      <!-- High Wing Root Fairing -->
-      <path d="M 335 154 C 365 140, 495 140, 535 154 Z" stroke="#38bdf8" stroke-width="2"/>
-      <!-- Vertical Stabilizer & Characteristic CN235 Dorsal Fin -->
-      <path d="M 655 170 L 725 148 L 762 62 L 802 62 L 814 185" stroke="#38bdf8" stroke-width="2.4"/>
-      <!-- Horizontal Tailplane -->
-      <path d="M 755 168 L 838 164 L 838 174 L 758 178 Z" stroke="#38bdf8" stroke-width="2"/>
-      <!-- Engine Nacelle & 4-Blade Propeller (GE CT7) -->
-      <rect x="295" y="160" width="95" height="24" rx="6" stroke="#38bdf8" stroke-width="2" fill="#06090e"/>
-      <path d="M 295 164 L 278 168 L 278 176 L 295 180 Z" stroke="#38bdf8" stroke-width="1.8"/>
-      <line x1="281" y1="126" x2="281" y2="218" stroke="#e63946" stroke-width="2.2"/>
-      <!-- Landing Gear Sponson Pod khas CN235 -->
-      <path d="M 340 226 C 365 216, 465 216, 495 226 L 485 242 L 350 242 Z" stroke="#38bdf8" stroke-width="2" fill="#06090e"/>
-      <circle cx="388" cy="248" r="12" stroke="#38bdf8" stroke-width="2"/>
-      <circle cx="436" cy="248" r="12" stroke="#38bdf8" stroke-width="2"/>
-      <circle cx="152" cy="246" r="9" stroke="#38bdf8" stroke-width="2"/>
-      <!-- Rear Cargo Ramp Line -->
-      <line x1="620" y1="235" x2="735" y2="205" stroke="#e63946" stroke-width="1.6" stroke-dasharray="5 4"/>
-      <!-- Cabin Windows -->
-      <rect x="235" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
-      <rect x="262" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
-      <rect x="425" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
-      <rect x="452" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
-      <rect x="479" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
-      <rect x="506" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
-      <rect x="533" y="186" width="10" height="13" rx="3" stroke="#38bdf8" stroke-width="1.4"/>
+  <main class="app-main">
+    <!-- TAB 1: ISOTROPIC CAMERA EDGE DISTANCE -->
+    <section id="tab-edge" class="tab-panel active">
+      <div class="viewport-card">
+        <div class="video-stage" id="edgeStage">
+          <video id="edgeVideo" autoplay playsinline muted></video>
+          <canvas id="edgeCanvas"></canvas>
+          <div class="hud-top-overlay">
+            <span class="hud-chip" id="edgeResChip">Sensor: --</span>
+            <span class="hud-chip" id="edgeScaleChip">Skala: 10.0 px/mm</span>
+          </div>
+          <div class="hud-banner-error hidden" id="edgeCamAlert">
+            <p id="edgeCamAlertText">Kamera belum aktif.</p>
+            <button type="button" class="btn btn-amber btn-sm" id="btnEdgeEnableCam">Aktifkan Kamera</button>
+          </div>
+        </div>
 
-      <!-- Mini Top-Down Wing Planform Outline di Bagian Bawah -->
-      <path d="M 450 282 L 150 315 L 150 335 L 450 326 L 750 335 L 750 315 Z"
-            stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
-      <text x="415" y="352" fill="#38bdf8" font-family="monospace" font-size="11">WING SPAN 25.81 m</text>
-    </svg>
-  </div>
-
-  <!-- Bingkai Utama Aplikasi -->
-  <div class="app-frame">
-    <header>
-      <div class="brand-cn235">
-        <div class="cn235-badge">CN235</div>
-        <div class="brand-sub">
-          <strong>STRUCTURAL &amp; RIVET INSPECTOR</strong>
-          <span>Aerospace Sheet Metal • ISO-E &amp; Auto-ED</span>
+        <div class="readout-strip">
+          <div class="metric-box">
+            <span class="metric-label">Edge Distance (e)</span>
+            <strong class="metric-val" id="edgeMmVal">0.00 mm</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Rasio (e / D)</span>
+            <strong class="metric-val" id="edgeRatioVal">0.00 D</strong>
+          </div>
+          <div class="metric-box status-box" id="edgeStatusBox">
+            <span class="metric-label">Status (Min 2.0D)</span>
+            <strong class="metric-val" id="edgeStatusVal">READY</strong>
+          </div>
         </div>
       </div>
-    </header>
 
-    <nav class="main-tabs">
-      <button class="tab-btn active" onclick="switchTab('tabRivet', this)">📐 Jarak Rivet (Pcs)</button>
-      <button class="tab-btn" onclick="switchTab('tabAutoEdge', this)">📷 Auto Edge Lubang</button>
-      <button class="tab-btn" onclick="switchTab('tabIsoCam', this)">👁️ Kamera ISO-E</button>
-    </nav>
-
-    <!-- ==================== TAB 1: KALKULATOR JARAK RIVET SESUAI PCS ==================== -->
-    <section id="tabRivet" class="tab-panel active">
-      <div class="card">
-        <div class="card-title">
-          <span>1. Parameter Rivet &amp; Panjang Area</span>
-          <span id="dashStandardTag" style="color:var(--accent-amber);">MS20470 / NAS</span>
+      <div class="control-card">
+        <div class="grid-2">
+          <label class="field">
+            <span>Diameter Rivet (D)</span>
+            <select id="edgeRivetDash">
+              <option value="1.984">-2.5 (5/64" | 1.98 mm)</option>
+              <option value="2.381">-3 (3/32" | 2.38 mm)</option>
+              <option value="2.778">-3.5 (7/64" | 2.78 mm)</option>
+              <option value="3.175" selected>-4 (1/8" | 3.18 mm)</option>
+              <option value="3.572">-4.5 (9/64" | 3.57 mm)</option>
+              <option value="3.969">-5 (5/32" | 3.97 mm)</option>
+              <option value="4.763">-6 (3/16" | 4.76 mm)</option>
+              <option value="6.350">-8 (1/4" | 6.35 mm)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Zoom Optik/Digital: <strong id="edgeZoomText">1.0x</strong></span>
+            <input type="range" id="edgeZoomSlider" min="1.0" max="4.0" step="0.1" value="1.0" />
+          </label>
         </div>
 
-        <div class="form-grid">
-          <div class="field">
-            <label>Dash Rivet (Kelipatan 0.5)</label>
-            <select id="rivetDashSelect" onchange="calculateRivetLayout()">
-              <option value="2">-2 (2/32" • Ø 1.59 mm)</option>
-              <option value="2.5">-2.5 (2.5/32" • Ø 1.98 mm)</option>
-              <option value="3">-3 (3/32" • Ø 2.38 mm)</option>
-              <option value="3.5" selected>-3.5 (3.5/32" • Ø 2.78 mm)</option>
-              <option value="4">-4 (4/32" • Ø 3.18 mm)</option>
-              <option value="4.5">-4.5 (4.5/32" • Ø 3.57 mm)</option>
-              <option value="5">-5 (5/32" • Ø 3.97 mm)</option>
-              <option value="5.5">-5.5 (5.5/32" • Ø 4.37 mm)</option>
-              <option value="6">-6 (6/32" • Ø 4.76 mm)</option>
-              <option value="6.5">-6.5 (6.5/32" • Ø 5.16 mm)</option>
-              <option value="7">-7 (7/32" • Ø 5.56 mm)</option>
-              <option value="7.5">-7.5 (7.5/32" • Ø 5.95 mm)</option>
-              <option value="8">-8 (8/32" • Ø 6.35 mm)</option>
-              <option value="9">-9 (9/32" • Ø 7.14 mm)</option>
-              <option value="10">-10 (10/32" • Ø 7.94 mm)</option>
-              <option value="12">-12 (12/32" • Ø 9.53 mm)</option>
-            </select>
+        <div class="calibration-bar">
+          <div class="cal-info">
+            <span class="cal-title">Kalibrasi Isotropik (Referensi Nyata)</span>
+            <small id="calHintText">Seret lingkaran pusat rivet &amp; garis tepi plat di layar, atau kalibrasi dengan objek referensi.</small>
           </div>
+          <div class="cal-actions">
+            <input type="number" id="calRefMm" value="10.0" step="0.5" min="1" max="200" class="input-mini" aria-label="Panjang Referensi mm" />
+            <span class="unit-tag">mm</span>
+            <button type="button" class="btn btn-cyan btn-sm" id="btnCalibrateMode">Kalibrasi 2-Titik</button>
+          </div>
+        </div>
 
-          <div class="field">
-            <label>Jumlah Rivet (Pcs)</label>
-            <div class="pcs-stepper">
-              <button class="step-btn" type="button" onclick="adjustPcs(-1)">−</button>
-              <input type="number" id="rivetPcsInput" value="6" min="2" max="200" oninput="calculateRivetLayout()" />
-              <button class="step-btn" type="button" onclick="adjustPcs(1)">+</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-amber" id="btnToggleCamEdge">Start / Sync Kamera</button>
+          <button type="button" class="btn btn-outline" id="btnFreezeEdge">Freeze Frame</button>
+          <button type="button" class="btn btn-outline" id="btnLogEdge">Catat Hasil</button>
+        </div>
+
+        <div class="log-box" id="edgeLogList">
+          <div class="log-empty">Belum ada log pengukuran edge distance.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EUROPEAN PROJECTION (ISO-E) HUD -->
+    <section id="tab-isoe" class="tab-panel">
+      <div class="viewport-card">
+        <div class="video-stage" id="isoeStage">
+          <video id="isoeVideo" autoplay playsinline muted></video>
+          <img id="isoeImageLayer" class="hidden" alt="Blueprint Drawing" />
+          <canvas id="isoeCanvas"></canvas>
+
+          <div class="hud-top-overlay">
+            <span class="hud-chip chip-cyan">PROYEKSI EROPA (ISO-E / FIRST-ANGLE)</span>
+            <span class="hud-chip" id="isoeAngleChip">Sudut: 0.0°</span>
+          </div>
+        </div>
+
+        <div class="isoe-legend">
+          <div class="isoe-symbol-wrap" title="Simbol Proyeksi Eropa ISO-E">
+            <svg width="56" height="28" viewBox="0 0 64 32" aria-label="ISO-E Symbol">
+              <circle cx="16" cy="16" r="10" fill="none" stroke="#38bdf8" stroke-width="2" />
+              <circle cx="16" cy="16" r="5" fill="none" stroke="#38bdf8" stroke-width="2" />
+              <polygon points="34,11 56,6 56,26 34,21" fill="none" stroke="#f59e0b" stroke-width="2" />
+              <line x1="2" y1="16" x2="62" y2="16" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+              <line x1="16" y1="2" x2="16" y2="30" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" />
+            </svg>
+          </div>
+          <div class="isoe-rules-text">
+            <strong>Aturan Proyeksi Eropa (ISO-E):</strong>
+            <span>Tampak Atas di <b>BAWAH</b> • Tampak Kiri di <b>KANAN</b> • Tampak Kanan di <b>KIRI</b> • Tampak Bawah di <b>ATAS</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <div class="grid-2">
+          <label class="field">
+            <span>Mode Overlay HUD</span>
+            <select id="isoeOverlayMode">
+              <option value="crosshair-views" selected>Grid Pandangan ISO-E + Datum</option>
+              <option value="protractor">Busur Derajat 360° &amp; Sumbu</option>
+              <option value="blueprint-grid">Grid Milimeter Teknik</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Rotasi Datum: <strong id="isoeRotText">0°</strong></span>
+            <input type="range" id="isoeRotSlider" min="-45" max="45" step="0.5" value="0" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Filter Kontras Drawing</span>
+            <select id="isoeFilterSelect">
+              <option value="none" selected>Normal (Asli)</option>
+              <option value="high-contrast">Kontras Tinggi (Hangar)</option>
+              <option value="blueprint-invert">Invert Blueprint</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Sumber Tampilan</span>
+            <div class="btn-row-tight">
+              <button type="button" class="btn btn-amber btn-sm" id="btnIsoeLiveCam">Live Cam</button>
+              <label class="btn btn-cyan btn-sm file-btn">
+                Muat Gambar
+                <input type="file" id="isoeFileInput" accept="image/*" hidden />
+              </label>
             </div>
-          </div>
-
-          <div class="field">
-            <label>Panjang Total Barang (L)</label>
-            <input type="number" id="totalLengthInput" value="100.0" step="0.1" min="5" oninput="calculateRivetLayout()" />
-          </div>
-
-          <div class="field">
-            <label>Satuan &amp; Mode Jarak Tepi</label>
-            <select id="layoutModeSelect" onchange="toggleCustomEdInput(); calculateRivetLayout();">
-              <option value="ideal25d">Auto ED Ideal (2.5D) [mm]</option>
-              <option value="min20d">Auto ED Minimum (2.0D) [mm]</option>
-              <option value="equal">Bagi Rata Penuh (ED = P/2) [mm]</option>
-              <option value="custom">Custom Edge Distance [mm]</option>
-            </select>
-          </div>
-
-          <div class="field full" id="customEdField" style="display:none;">
-            <label>Jarak Tepi Kiri &amp; Kanan Manual (mm)</label>
-            <input type="number" id="customEdInput" value="7.0" step="0.1" min="1" oninput="calculateRivetLayout()" />
-          </div>
-        </div>
-
-        <!-- Spesifikasi Otomatis dari Dash Rivet -->
-        <div class="spec-strip">
-          <div class="spec-item">
-            <span>Diameter (D)</span>
-            <strong id="specDiaMm">2.78 mm</strong>
-          </div>
-          <div class="spec-item">
-            <span>Mata Bor</span>
-            <strong id="specDrill">#34 (2.82)</strong>
-          </div>
-          <div class="spec-item">
-            <span>ED Min (2D)</span>
-            <strong id="specEdMin">5.56 mm</strong>
-          </div>
-          <div class="spec-item">
-            <span>Pitch Ideal (4-6D)</span>
-            <strong id="specPitchRange">11.1–16.7</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>2. Hasil Jarak Rivet &amp; Koordinat Penandaan</span>
-          <span id="ratioBadge" style="color:var(--accent-green);">P = 6.2D</span>
-        </div>
-
-        <div class="result-hero">
-          <div class="metric-box">
-            <small>Jarak Antar Rivet (Pitch)</small>
-            <div class="val" id="resPitchMm">17.22 mm</div>
-            <div class="sub" id="resPitchIn">0.678 in</div>
-          </div>
-          <div class="metric-box">
-            <small>Jarak ke Ujung (ED)</small>
-            <div class="val" id="resEdMm">6.95 mm</div>
-            <div class="sub" id="resEdRatio">2.50 D</div>
-          </div>
-          <div class="metric-box">
-            <small>Total Spasi</small>
-            <div class="val" id="resIntervals">5 spasi</div>
-            <div class="sub" id="resPcsLabel">6 pcs rivet</div>
-          </div>
-        </div>
-
-        <div id="rivetStatusBanner" class="status-pill status-pass">
-          AMAN &amp; IDEAL: Jarak tepi dan pitch sesuai standar struktur pesawat CN235.
-        </div>
-
-        <canvas id="rivetStripCanvas" width="720" height="240"></canvas>
-
-        <div class="coord-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Titik</th>
-                <th>Jarak dari Sebelumnya</th>
-                <th>Posisi dari Ujung Kiri (0.0)</th>
-                <th>Keterangan</th>
-              </tr>
-            </thead>
-            <tbody id="rivetCoordBody"></tbody>
-          </table>
+          </label>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: KAMERA OTOMATIS JARAK LUBANG KE UJUNG BARANG ==================== -->
-    <section id="tabAutoEdge" class="tab-panel">
-      <div class="card">
-        <div class="card-title">
-          <span>Auto Edge Distance Camera (Tanpa Tarik Garis Manual)</span>
-          <span id="edgeCamState" style="color:var(--accent-amber);">STANDBY</span>
-        </div>
-
-        <div class="form-grid" style="margin-bottom:8px;">
-          <div class="field">
-            <label>Referensi Diameter Lubang / Dash</label>
-            <select id="camHoleDash" onchange="updateCamHoleSpec()">
-              <option value="2">Dash -2 (Ø 1.59 mm)</option>
-              <option value="2.5">Dash -2.5 (Ø 1.98 mm)</option>
-              <option value="3">Dash -3 (Ø 2.38 mm)</option>
-              <option value="3.5" selected>Dash -3.5 (Ø 2.78 mm)</option>
-              <option value="4">Dash -4 (Ø 3.18 mm)</option>
-              <option value="4.5">Dash -4.5 (Ø 3.57 mm)</option>
-              <option value="5">Dash -5 (Ø 3.97 mm)</option>
-              <option value="5.5">Dash -5.5 (Ø 4.37 mm)</option>
-              <option value="6">Dash -6 (Ø 4.76 mm)</option>
-              <option value="8">Dash -8 (Ø 6.35 mm)</option>
+    <!-- TAB 3: CN235 RIVET LENGTH & SPACING CALCULATOR -->
+    <section id="tab-rivet" class="tab-panel">
+      <div class="control-card">
+        <h2 class="card-title">1. Kalkulator Panjang Rivet Ideal (CN235)</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>Tebal Plat 1 (mm)</span>
+            <input type="number" id="rvSheet1" value="1.20" step="0.05" min="0.2" max="25" />
+          </label>
+          <label class="field">
+            <span>Tebal Plat 2 (mm)</span>
+            <input type="number" id="rvSheet2" value="1.60" step="0.05" min="0" max="25" />
+          </label>
+          <label class="field">
+            <span>Tebal Plat 3 / Doubler (mm)</span>
+            <input type="number" id="rvSheet3" value="0.00" step="0.05" min="0" max="25" />
+          </label>
+          <label class="field">
+            <span>Ukuran Diameter (Dash)</span>
+            <select id="rvDiameterDash">
+              <option value="2.5">-2.5 (5/64" | 1.98 mm)</option>
+              <option value="3">-3 (3/32" | 2.38 mm)</option>
+              <option value="3.5">-3.5 (7/64" | 2.78 mm - Half Step)</option>
+              <option value="4" selected>-4 (1/8" | 3.18 mm)</option>
+              <option value="4.5">-4.5 (9/64" | 3.57 mm - Half Step)</option>
+              <option value="5">-5 (5/32" | 3.97 mm)</option>
+              <option value="6">-6 (3/16" | 4.76 mm)</option>
+              <option value="8">-8 (1/4" | 6.35 mm)</option>
             </select>
-          </div>
-          <div class="field">
-            <label>Arah Tepi Barang Terdekat</label>
-            <select id="edgeScanDir">
-              <option value="auto">Otomatis 4 Arah (Terdekat)</option>
-              <option value="right">Tepi Kanan Barang</option>
-              <option value="left">Tepi Kiri Barang</option>
-              <option value="top">Tepi Atas Barang</option>
-              <option value="bottom">Tepi Bawah Barang</option>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Tipe Kepala Rivet</span>
+            <select id="rvHeadType">
+              <option value="MS20470AD" selected>MS20470AD (Universal Head)</option>
+              <option value="MS20426AD">MS20426AD (100° Countersunk)</option>
+              <option value="NAS1097AD">NAS1097AD (100° Shear Head)</option>
             </select>
-          </div>
+          </label>
+          <label class="field">
+            <span>Allowance Shop-Head</span>
+            <select id="rvProtrusionFactor">
+              <option value="1.5" selected>1.5 × D (Standar Struktur)</option>
+              <option value="1.4">1.4 × D (Minimum Tight)</option>
+              <option value="1.6">1.6 × D (High Vibration)</option>
+            </select>
+          </label>
         </div>
 
-        <div class="cam-stage">
-          <video id="edgeVideo" playsinline muted></video>
-          <canvas id="edgeOverlayCanvas"></canvas>
-        </div>
-
-        <div class="slider-row">
-          <span>Sensitivitas Deteksi Lubang &amp; Tepi:</span>
-          <input type="range" id="edgeThreshSlider" min="20" max="140" value="65" />
-          <span id="threshValLabel">65</span>
-        </div>
-
-        <div class="cam-controls" style="margin-top:8px;">
-          <button class="btn btn-primary" id="btnStartEdgeCam" onclick="toggleEdgeCamera()">📷 Aktifkan Kamera Real</button>
-          <button class="btn btn-cyan" id="btnFreezeEdge" onclick="toggleFreezeEdge()">❄️ Kunci / Bekukan</button>
-          <label class="btn" for="edgePhotoUpload">🖼️ Uji dari Foto</label>
-          <input type="file" id="edgePhotoUpload" accept="image/*" style="display:none;" />
+        <div class="result-panel" id="rvLengthResult">
+          <!-- Populated by rivet-calculator.js -->
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span>Hasil Deteksi Otomatis Real-Time</span>
-          <span id="autoScaleInfo" style="color:var(--text-dim);">Skala: Auto dari Ø Lubang</span>
+      <div class="control-card">
+        <h2 class="card-title">2. Kalkulator Jarak / Pitch Rivet (Piece Count)</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>Panjang Total Bentang L (mm)</span>
+            <input type="number" id="spTotalLength" value="240" step="1" min="10" max="5000" />
+          </label>
+          <label class="field">
+            <span>Jumlah Rivet (Piece Count N)</span>
+            <input type="number" id="spPieceCount" value="13" step="1" min="2" max="500" />
+          </label>
+          <label class="field">
+            <span>Edge Distance Awal &amp; Akhir</span>
+            <select id="spEdgeMode">
+              <option value="auto2d" selected>Otomatis 2.0 × D (Standar)</option>
+              <option value="auto25d">Otomatis 2.5 × D (Margin Aman)</option>
+              <option value="custom">Input Manual (mm)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Edge Distance Manual (mm)</span>
+            <input type="number" id="spCustomEdge" value="6.5" step="0.1" min="1" max="200" disabled />
+          </label>
         </div>
 
-        <div class="result-hero">
-          <div class="metric-box">
-            <small>Jarak Lubang ke Tepi</small>
-            <div class="val" id="autoEdMm">-- mm</div>
-            <div class="sub" id="autoEdRatio">-- D</div>
-          </div>
-          <div class="metric-box">
-            <small>Batas Aman (2.0D)</small>
-            <div class="val" id="autoMinSafe" style="color:var(--accent-amber);">5.56 mm</div>
-            <div class="sub">Minimum mutlak</div>
-          </div>
-          <div class="metric-box">
-            <small>Titik Ideal (2.5D)</small>
-            <div class="val" id="autoIdealTarget" style="color:var(--accent-green);">6.95 mm</div>
-            <div class="sub">Target standar</div>
-          </div>
-        </div>
-
-        <div id="autoEdgeVerdict" class="status-pill status-pass">
-          Arahkan kamera tegak lurus ke lubang bor/rivet dan ujung pelat. Sistem otomatis mengunci lingkaran lubang &amp; menghitung jarak tepi secara real-time.
+        <div class="result-panel" id="spPitchResult">
+          <!-- Populated by rivet-calculator.js -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: KAMERA PEMBACAAN GAMBAR KERJA PANDANGAN EROPA ==================== -->
-    <section id="tabIsoCam" class="tab-panel">
-      <div class="card">
-        <div class="card-title">
-          <span>Kamera Pembaca Gambar Kerja — Proyeksi Eropa (ISO-E)</span>
-          <span style="color:var(--accent-green);">FIRST ANGLE</span>
+    <!-- TAB 4: ANDROID CAMERA PERMISSION & STREAM DIAGNOSTICS -->
+    <section id="tab-diag" class="tab-panel">
+      <div class="control-card">
+        <h2 class="card-title">Diagnostik Kamera &amp; Izin Android WebView</h2>
+        <p class="diag-desc">
+          Modul ini memastikan izin kamera native Android (<code>android.permission.CAMERA</code>) dan WebView <code>PermissionRequest</code> aktif serta menyinkronkan satu <code>MediaStream</code> lintas tab tanpa konflik perangkat keras.
+        </p>
+
+        <div class="diag-grid" id="diagStatusGrid">
+          <div class="diag-item"><span>Secure Context (HTTPS)</span><strong id="diagHttps">-</strong></div>
+          <div class="diag-item"><span>Permissions API</span><strong id="diagPermApi">-</strong></div>
+          <div class="diag-item"><span>Active Stream ID</span><strong id="diagStreamId">-</strong></div>
+          <div class="diag-item"><span>Resolusi Sensor</span><strong id="diagResolution">-</strong></div>
+          <div class="diag-item"><span>Facing Mode</span><strong id="diagFacing">-</strong></div>
+          <div class="diag-item"><span>Tab Terhubung</span><strong id="diagBoundTab">-</strong></div>
         </div>
 
-        <div class="cam-stage" id="isoCamStage">
-          <video id="isoVideo" playsinline muted></video>
-          <canvas id="isoOverlayCanvas"></canvas>
+        <div class="btn-row">
+          <button type="button" class="btn btn-amber" id="btnDiagRequestCam">Minta Izin &amp; Start Kamera</button>
+          <button type="button" class="btn btn-outline" id="btnDiagResetStream">Reset Stream Kamera</button>
         </div>
 
-        <div class="cam-controls" style="margin-top:8px;">
-          <button class="btn btn-primary" id="btnStartIsoCam" onclick="toggleIsoCamera()">📷 Kamera Blueprint</button>
-          <button class="btn btn-cyan" onclick="toggleFreezeIso()">❄️ Bekukan Gambar</button>
-          <button class="btn btn-green" onclick="toggleMiterGuide()">📐 Garis Miter 45°</button>
-          <label class="btn" for="isoPhotoUpload">📂 Foto Drawing</label>
-          <input type="file" id="isoPhotoUpload" accept="image/*" style="display:none;" />
-        </div>
-
-        <!-- Selector Zona Pandangan Eropa -->
-        <div class="iso-zone-grid">
-          <button class="zone-btn active" onclick="setIsoActiveZone('front', this)">A: Depan (Tengah)</button>
-          <button class="zone-btn" onclick="setIsoActiveZone('top', this)">B: Atas → Di Bawah</button>
-          <button class="zone-btn" onclick="setIsoActiveZone('bottom', this)">E: Bawah → Di Atas</button>
-          <button class="zone-btn" onclick="setIsoActiveZone('left', this)">C: Kiri → Di Kanan</button>
-          <button class="zone-btn" onclick="setIsoActiveZone('right', this)">D: Kanan → Di Kiri</button>
-          <button class="zone-btn" onclick="setIsoActiveZone('symbol', this)">Simbol ISO-E vs A</button>
-        </div>
-
-        <div id="isoZoneDesc" class="status-pill status-pass" style="margin-top:8px; margin-bottom:0;">
-          <b>PANDANGAN DEPAN (A - Acuan Utama):</b> Posisikan gambar tampak depan komponen di kotak tengah HUD kamera. Dalam Proyeksi Eropa (ISO-E), benda berada di antara mata pengamat dan bidang gambar.
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>Verifikasi Cepat Toleransi Umum ISO 2768-m (Standar Pesawat)</span>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label>Ukuran Tertulis di Gambar Kerja (mm)</label>
-            <input type="number" id="isoDimInput" value="45.0" step="0.1" oninput="calcIso2768()" />
-          </div>
-          <div class="field">
-            <label>Batas Lolos QC (ISO 2768-m)</label>
-            <input type="text" id="isoDimResult" readonly value="44.70 – 45.30 mm (±0.30)" style="color:var(--accent-green);" />
-          </div>
+        <div class="diag-console" id="diagConsole">
+          [SYSTEM] CN235 AeroInspector siap. Tekan "Minta Izin &amp; Start Kamera" jika preview belum muncul.
         </div>
       </div>
     </section>
-  </div>
-
-  <script>
-    // ==================== NAVIGASI TAB ====================
-    function switchTab(panelId, btn) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(panelId).classList.add('active');
-      btn.classList.add('active');
-
-      if (panelId === 'tabRivet') calculateRivetLayout();
-      if (panelId === 'tabAutoEdge') initEdgeCanvasPreview();
-      if (panelId === 'tabIsoCam') initIsoCanvasPreview();
-    }
-
-    // ==================== DATABASE STANDAR DASH RIVET KELIPATAN 0.5 ====================
-    const drillLookup = {
-      2:   { drill: '#51 (1.70 mm)' },
-      2.5: { drill: '#47 (1.99 mm)' },
-      3:   { drill: '#40 (2.49 mm)' },
-      3.5: { drill: '#34 (2.82 mm)' },
-      4:   { drill: '#30 (3.26 mm)' },
-      4.5: { drill: '#27 (3.66 mm)' },
-      5:   { drill: '#21 (4.04 mm)' },
-      5.5: { drill: '#16 (4.50 mm)' },
-      6:   { drill: '#11 (4.85 mm)' },
-      6.5: { drill: '#4 (5.31 mm)' },
-      7:   { drill: '1/4" (6.35 mm)' },
-      7.5: { drill: 'F (6.53 mm)' },
-      8:   { drill: 'F (6.53 mm)' },
-      9:   { drill: 'J (7.04 mm)' },
-      10:  { drill: '5/16" (7.94 mm)' },
-      12:  { drill: '3/8" (9.53 mm)' }
-    };
-
-    function getDashDiameterMm(dash) {
-      // 1 dash = 1/32 inch = 0.79375 mm
-      return (dash / 32) * 25.4;
-    }
-
-    function adjustPcs(delta) {
-      const inp = document.getElementById('rivetPcsInput');
-      const nextVal = Math.max(2, Math.min(200, (parseInt(inp.value, 10) || 2) + delta));
-      inp.value = nextVal;
-      calculateRivetLayout();
-    }
-
-    function toggleCustomEdInput() {
-      const mode = document.getElementById('layoutModeSelect').value;
-      document.getElementById('customEdField').style.display = mode === 'custom' ? 'flex' : 'none';
-    }
-
-    function calculateRivetLayout() {
-      const dash = parseFloat(document.getElementById('rivetDashSelect').value);
-      const pcs = Math.max(2, parseInt(document.getElementById('rivetPcsInput').value, 10) || 2);
-      const L = Math.max(5, parseFloat(document.getElementById('totalLengthInput').value) || 100);
-      const mode = document.getElementById('layoutModeSelect').value;
-
-      const D = getDashDiameterMm(dash);
-      const edMin2D = 2.0 * D;
-      const edIdeal25D = 2.5 * D;
-      const pMin3D = 3.0 * D;
-      const pIdealLow = 4.0 * D;
-      const pIdealHigh = 6.0 * D;
-
-      // Update Spec Strip
-      document.getElementById('specDiaMm').textContent = `${D.toFixed(2)} mm`;
-      document.getElementById('specDrill').textContent = (drillLookup[dash] || { drill: `${(D + 0.08).toFixed(2)} mm` }).drill;
-      document.getElementById('specEdMin').textContent = `${edMin2D.toFixed(2)} mm`;
-      document.getElementById('specPitchRange').textContent = `${pIdealLow.toFixed(1)}–${pIdealHigh.toFixed(1)}`;
-
-      let ed = edIdeal25D;
-      let pitch = 0;
-
-      if (mode === 'ideal25d') {
-        ed = edIdeal25D;
-        pitch = (L - 2 * ed) / (pcs - 1);
-      } else if (mode === 'min20d') {
-        ed = edMin2D;
-        pitch = (L - 2 * ed) / (pcs - 1);
-      } else if (mode === 'equal') {
-        pitch = L / pcs;
-        ed = pitch / 2;
-      } else if (mode === 'custom') {
-        ed = Math.max(0.5, parseFloat(document.getElementById('customEdInput').value) || edIdeal25D);
-        pitch = (L - 2 * ed) / (pcs - 1);
-      }
-
-      const pitchRatio = pitch / D;
-      const edRatio = ed / D;
-
-      // Update Hero Metrics
-      document.getElementById('resPitchMm').textContent = `${pitch.toFixed(2)} mm`;
-      document.getElementById('resPitchIn').textContent = `${(pitch / 25.4).toFixed(3)} in`;
-      document.getElementById('resEdMm').textContent = `${ed.toFixed(2)} mm`;
-      document.getElementById('resEdRatio').textContent = `${edRatio.toFixed(2)} D`;
-      document.getElementById('resIntervals').textContent = `${pcs - 1} spasi`;
-      document.getElementById('resPcsLabel').textContent = `${pcs} pcs (-${dash})`;
-      document.getElementById('ratioBadge').textContent = `P = ${pitchRatio.toFixed(1)}D | ED = ${edRatio.toFixed(1)}D`;
-
-      // Hitung rekomendasi jumlah pcs ideal (target pitch ~ 5D)
-      const idealPcs = Math.max(2, Math.round((L - 2 * edIdeal25D) / (5.0 * D)) + 1);
-
-      const banner = document.getElementById('rivetStatusBanner');
-      if (pitch <= 0 || ed < edMin2D) {
-        banner.className = 'status-pill status-fail';
-        banner.innerHTML = `REJECT / TIDAK AMAN: Edge Distance (${ed.toFixed(2)} mm = ${edRatio.toFixed(2)}D) di bawah batas minimum 2.0D (${edMin2D.toFixed(2)} mm). Kurangi jumlah pcs menjadi <b>${idealPcs} pcs</b>.`;
-      } else if (pitch < pMin3D) {
-        banner.className = 'status-pill status-fail';
-        banner.innerHTML = `TERLALU RAPAT: Jarak antar rivet (${pitch.toFixed(2)} mm = ${pitchRatio.toFixed(2)}D) kurang dari 3.0D (${pMin3D.toFixed(2)} mm). Rekomendasi untuk panjang ${L} mm adalah <b>${idealPcs} pcs</b>.`;
-      } else if (pitch > 8.0 * D) {
-        banner.className = 'status-pill status-warn';
-        banner.innerHTML = `TERLALU RENGGANG: Pitch (${pitch.toFixed(2)} mm = ${pitchRatio.toFixed(1)}D) melebihi 8D (risiko buckling pelat tipis). Tambah rivet menjadi <b>${idealPcs} pcs</b> untuk pitch ideal 4D–6D.`;
-      } else if (pitch >= pIdealLow && pitch <= pIdealHigh) {
-        banner.className = 'status-pill status-pass';
-        banner.innerHTML = `IDEAL STANDAR DIRGANTARA: Pitch ${pitch.toFixed(2)} mm (${pitchRatio.toFixed(2)}D) & Edge Distance ${ed.toFixed(2)} mm (${edRatio.toFixed(2)}D) tepat berada pada zona optimal 4D–6D.`;
-      } else {
-        banner.className = 'status-pill status-pass';
-        banner.innerHTML = `AMAN (LOLOS QC): Pitch ${pitch.toFixed(2)} mm (${pitchRatio.toFixed(2)}D) & ED ${ed.toFixed(2)} mm (${edRatio.toFixed(2)}D) memenuhi syarat struktur (≥2D ED, ≥3D Pitch).`;
-      }
-
-      // Isi tabel koordinat & gambar strip diagram
-      const positions = [];
-      const tbody = document.getElementById('rivetCoordBody');
-      let rowsHtml = '';
-      for (let i = 0; i < pcs; i++) {
-        const pos = ed + i * pitch;
-        positions.push(pos);
-        const stepDist = i === 0 ? ed : pitch;
-        const note = i === 0 ? 'Dari tepi kiri (ED)' : (i === pcs - 1 ? `Sisa tepi kanan ${(L - pos).toFixed(2)} mm` : 'Pitch antar rivet');
-        rowsHtml += `
-          <tr>
-            <td><b>R${i + 1}</b></td>
-            <td>+${stepDist.toFixed(2)} mm</td>
-            <td style="color:var(--accent-cyan);font-weight:800;">${pos.toFixed(2)} mm</td>
-            <td>${note}</td>
-          </tr>
-        `;
-      }
-      tbody.innerHTML = rowsHtml;
-      drawRivetStripDiagram(L, D, ed, pitch, positions);
-    }
-
-    function drawRivetStripDiagram(L, D, ed, pitch, positions) {
-      const c = document.getElementById('rivetStripCanvas');
-      const g = c.getContext('2d');
-      const W = c.width, H = c.height;
-      g.clearRect(0, 0, W, H);
-
-      const marginX = 48;
-      const barW = W - marginX * 2;
-      const barY = 78;
-      const barH = 74;
-
-      // Pelat metal CN235
-      g.fillStyle = '#131d2d';
-      g.strokeStyle = '#38bdf8';
-      g.lineWidth = 2.5;
-      g.fillRect(marginX, barY, barW, barH);
-      g.strokeRect(marginX, barY, barW, barH);
-
-      // Garis sumbu tengah rivet
-      const centerY = barY + barH / 2;
-      g.strokeStyle = '#f59e0b';
-      g.lineWidth = 1.2;
-      g.setLineDash([8, 4, 2, 4]);
-      g.beginPath();
-      g.moveTo(marginX - 10, centerY);
-      g.lineTo(marginX + barW + 10, centerY);
-      g.stroke();
-      g.setLineDash([]);
-
-      const scale = barW / L;
-      const rPx = Math.max(5, Math.min(14, (D * scale) / 2));
-
-      // Dimensi Total L di bawah
-      g.strokeStyle = '#94a3b8';
-      g.lineWidth = 1.4;
-      g.beginPath();
-      g.moveTo(marginX, barY + barH + 10); g.lineTo(marginX, barY + barH + 34);
-      g.moveTo(marginX + barW, barY + barH + 10); g.lineTo(marginX + barW, barY + barH + 34);
-      g.moveTo(marginX, barY + barH + 25); g.lineTo(marginX + barW, barY + barH + 25);
-      g.stroke();
-      g.fillStyle = '#f8fafc';
-      g.font = 'bold 14px monospace';
-      g.textAlign = 'center';
-      g.fillText(`PANJANG TOTAL L = ${L.toFixed(2)} mm`, W / 2, barY + barH + 45);
-
-      // Gambar setiap rivet & dimensi ED + Pitch pertama
-      positions.forEach((pos, idx) => {
-        const rx = marginX + pos * scale;
-
-        // Lingkaran rivet
-        g.fillStyle = '#e63946';
-        g.strokeStyle = '#ffffff';
-        g.lineWidth = 2;
-        g.beginPath();
-        g.arc(rx, centerY, rPx, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-
-        // Nomor titik
-        if (positions.length <= 18 || idx === 0 || idx === positions.length - 1 || idx % 2 === 0) {
-          g.fillStyle = '#00d4ff';
-          g.font = 'bold 12px monospace';
-          g.fillText(`R${idx + 1}`, rx, barY - 8);
-        }
-
-        // Garis dimensi ED di kiri
-        if (idx === 0) {
-          g.strokeStyle = '#10b981';
-          g.lineWidth = 1.5;
-          g.beginPath();
-          g.moveTo(marginX, 34); g.lineTo(rx, 34);
-          g.moveTo(rx, 26); g.lineTo(rx, barY);
-          g.stroke();
-          g.fillStyle = '#6ee7b7';
-          g.font = 'bold 12px monospace';
-          g.fillText(`ED=${ed.toFixed(1)}`, (marginX + rx) / 2, 24);
-        }
-
-        // Garis dimensi Pitch antara R1 dan R2
-        if (idx === 1) {
-          const prevX = marginX + positions[0] * scale;
-          g.strokeStyle = '#00d4ff';
-          g.lineWidth = 1.5;
-          g.beginPath();
-          g.moveTo(prevX, 34); g.lineTo(rx, 34);
-          g.moveTo(rx, 26); g.lineTo(rx, barY);
-          g.stroke();
-          g.fillStyle = '#00d4ff';
-          g.font = 'bold 12px monospace';
-          g.fillText(`P=${pitch.toFixed(2)}mm`, (prevX + rx) / 2, 24);
-        }
-      });
-    }
-
-    // ==================== TAB 2: KAMERA OTOMATIS EDGE DISTANCE (COMPUTER VISION) ====================
-    let edgeStream = null;
-    let edgeAnimId = null;
-    let edgeFrozen = false;
-    let edgeUploadedImg = null;
-    const edgeProcCanvas = document.createElement('canvas');
-    const edgeProcCtx = edgeProcCanvas.getContext('2d', { willReadFrequently: true });
-
-    document.getElementById('edgeThreshSlider').addEventListener('input', (e) => {
-      document.getElementById('threshValLabel').textContent = e.target.value;
-      if (edgeFrozen || edgeUploadedImg) processSingleEdgeFrame();
-    });
-
-    function updateCamHoleSpec() {
-      const dash = parseFloat(document.getElementById('camHoleDash').value);
-      const D = getDashDiameterMm(dash);
-      document.getElementById('autoMinSafe').textContent = `${(2 * D).toFixed(2)} mm`;
-      document.getElementById('autoIdealTarget').textContent = `${(2.5 * D).toFixed(2)} mm`;
-      if (edgeFrozen || edgeUploadedImg) processSingleEdgeFrame();
-    }
-
-    async function toggleEdgeCamera() {
-      const video = document.getElementById('edgeVideo');
-      const btn = document.getElementById('btnStartEdgeCam');
-      const stateTag = document.getElementById('edgeCamState');
-
-      if (edgeStream) {
-        edgeStream.getTracks().forEach(t => t.stop());
-        edgeStream = null;
-        if (edgeAnimId) cancelAnimationFrame(edgeAnimId);
-        btn.textContent = '📷 Aktifkan Kamera Real';
-        stateTag.textContent = 'STOPPED';
-        return;
-      }
-
-      try {
-        edgeUploadedImg = null;
-        edgeFrozen = false;
-        edgeStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        video.srcObject = edgeStream;
-        await video.play();
-        btn.textContent = '⏹️ Matikan Kamera';
-        stateTag.textContent = 'LIVE AUTO-CV';
-        stateTag.style.color = '#10b981';
-        runEdgeLoop();
-      } catch (err) {
-        stateTag.textContent = 'MODE SIMULASI';
-        document.getElementById('autoEdgeVerdict').className = 'status-pill status-warn';
-        document.getElementById('autoEdgeVerdict').innerHTML =
-          `Izin kamera tidak tersedia di preview ini (${err.message}). Gunakan tombol <b>Uji dari Foto</b> atau lihat simulasi deteksi otomatis lubang &amp; ujung pelat di atas.`;
-        initEdgeCanvasPreview();
-      }
-    }
-
-    function toggleFreezeEdge() {
-      edgeFrozen = !edgeFrozen;
-      document.getElementById('btnFreezeEdge').textContent = edgeFrozen ? '▶️ Lanjut Live' : '❄️ Kunci / Bekukan';
-    }
-
-    document.getElementById('edgePhotoUpload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (edgeStream) toggleEdgeCamera();
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          edgeUploadedImg = img;
-          document.getElementById('edgeCamState').textContent = 'FOTO ANALYZED';
-          processSingleEdgeFrame();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function runEdgeLoop() {
-      if (!edgeStream) return;
-      if (!edgeFrozen) {
-        processSingleEdgeFrame();
-      }
-      edgeAnimId = requestAnimationFrame(runEdgeLoop);
-    }
-
-    function initEdgeCanvasPreview() {
-      if (edgeStream || edgeUploadedImg) return;
-      // Buat simulasi pelat logam dengan 1 lubang bor & tepi pelat nyata untuk diuji CV
-      edgeProcCanvas.width = 480;
-      edgeProcCanvas.height = 320;
-      const g = edgeProcCtx;
-      g.fillStyle = '#090d14'; // latar gelap di luar pelat
-      g.fillRect(0, 0, 480, 320);
-
-      // Pelat aluminium 2024-T3 terang
-      g.fillStyle = '#b8c4d0';
-      g.fillRect(40, 45, 290, 230); // ujung kanan pelat berada di x = 330
-
-      // Lubang bor rivet di x = 262, y = 160 (diameter 28 px -> jarak ke tepi kanan 330 - 262 = 68 px = 2.43 D)
-      g.fillStyle = '#11161d';
-      g.beginPath();
-      g.arc(262, 160, 14, 0, Math.PI * 2);
-      g.fill();
-
-      analyzeFrameForHoleAndEdge(edgeProcCanvas, true);
-    }
-
-    function processSingleEdgeFrame() {
-      const video = document.getElementById('edgeVideo');
-      edgeProcCanvas.width = 480;
-      edgeProcCanvas.height = 320;
-
-      if (edgeUploadedImg) {
-        edgeProcCtx.drawImage(edgeUploadedImg, 0, 0, 480, 320);
-        analyzeFrameForHoleAndEdge(edgeProcCanvas, true);
-      } else if (video.readyState >= 2) {
-        edgeProcCtx.drawImage(video, 0, 0, 480, 320);
-        analyzeFrameForHoleAndEdge(edgeProcCanvas, false);
-      }
-    }
-
-    function analyzeFrameForHoleAndEdge(srcCanvas, drawBgImage) {
-      const overlay = document.getElementById('edgeOverlayCanvas');
-      const rect = overlay.parentElement.getBoundingClientRect();
-      overlay.width = rect.width || 480;
-      overlay.height = rect.height || 320;
-      const octx = overlay.getContext('2d');
-      octx.clearRect(0, 0, overlay.width, overlay.height);
-
-      if (drawBgImage) {
-        octx.drawImage(srcCanvas, 0, 0, overlay.width, overlay.height);
-      }
-
-      const W = srcCanvas.width;
-      const H = srcCanvas.height;
-      const imgData = edgeProcCtx.getImageData(0, 0, W, H).data;
-      const thresh = parseInt(document.getElementById('edgeThreshSlider').value, 10);
-
-      // Konversi ke grayscale array
-      const gray = new Uint8Array(W * H);
-      for (let i = 0, p = 0; i < imgData.length; i += 4, p++) {
-        gray[p] = (imgData[i] * 77 + imgData[i + 1] * 150 + imgData[i + 2] * 29) >> 8;
-      }
-
-      // 1. Cari blob lubang gelap di ROI tengah layar (x: 110..370, y: 70..250)
-      const roiX0 = 110, roiX1 = 370, roiY0 = 70, roiY1 = 250;
-      let sumBright = 0, cntBright = 0;
-      for (let y = roiY0; y < roiY1; y += 2) {
-        for (let x = roiX0; x < roiX1; x += 2) {
-          sumBright += gray[y * W + x];
-          cntBright++;
-        }
-      }
-      const meanLuma = sumBright / cntBright;
-      const darkCutoff = Math.max(15, meanLuma - thresh);
-
-      // Connected components sederhana pada ROI untuk mencari lubang paling bulat di dekat tengah
-      const visited = new Uint8Array(W * H);
-      let bestBlob = null;
-      let bestScore = Infinity;
-
-      for (let y = roiY0 + 8; y < roiY1 - 8; y += 2) {
-        for (let x = roiX0 + 8; x < roiX1 - 8; x += 2) {
-          const idx = y * W + x;
-          if (!visited[idx] && gray[idx] < darkCutoff) {
-            // BFS blob
-            const queue = [idx];
-            visited[idx] = 1;
-            let sumX = 0, sumY = 0, area = 0;
-            let minX = x, maxX = x, minY = y, maxY = y;
-
-            while (queue.length > 0 && area < 3500) {
-              const cur = queue.pop();
-              const cx = cur % W;
-              const cy = (cur / W) | 0;
-              sumX += cx; sumY += cy; area++;
-              if (cx < minX) minX = cx;
-              if (cx > maxX) maxX = cx;
-              if (cy < minY) minY = cy;
-              if (cy > maxY) maxY = cy;
-
-              const neighbors = [cur - 1, cur + 1, cur - W, cur + W];
-              for (const nb of neighbors) {
-                const nx = nb % W, ny = (nb / W) | 0;
-                if (nx >= roiX0 && nx < roiX1 && ny >= roiY0 && ny < roiY1 && !visited[nb] && gray[nb] < darkCutoff) {
-                  visited[nb] = 1;
-                  queue.push(nb);
-                }
-              }
-            }
-
-            const bw = maxX - minX + 1;
-            const bh = maxY - minY + 1;
-            const aspect = bw / Math.max(1, bh);
-            if (area >= 35 && area <= 2800 && aspect > 0.65 && aspect < 1.45) {
-              const centerX = sumX / area;
-              const centerY = sumY / area;
-              const distToCenter = Math.hypot(centerX - W / 2, centerY - H / 2);
-              const score = distToCenter + Math.abs(1 - aspect) * 40;
-              if (score < bestScore) {
-                bestScore = score;
-                bestBlob = { cx: centerX, cy: centerY, diaPx: (bw + bh) / 2 };
-              }
-            }
-          }
-        }
-      }
-
-      const sx = overlay.width / W;
-      const sy = overlay.height / H;
-
-      // Gambar kotak ROI pembidik tengah
-      octx.strokeStyle = 'rgba(0, 212, 255, 0.45)';
-      octx.lineWidth = 1.5;
-      octx.setLineDash([6, 4]);
-      octx.strokeRect(roiX0 * sx, roiY0 * sy, (roiX1 - roiX0) * sx, (roiY1 - roiY0) * sy);
-      octx.setLineDash([]);
-
-      if (!bestBlob) {
-        octx.fillStyle = '#f59e0b';
-        octx.font = 'bold 13px monospace';
-        octx.fillText('Mencari lubang bor/rivet di dalam kotak...', 18, 26);
-        return;
-      }
-
-      // 2. Pindai tepi pelat (Edge Detection) 4 arah dari pusat lubang
-      const cx = Math.round(bestBlob.cx);
-      const cy = Math.round(bestBlob.cy);
-      const rStart = Math.round(bestBlob.diaPx * 0.65) + 3;
-      const edgeGradThresh = Math.max(18, thresh * 0.55);
-
-      function scanEdge(dx, dy) {
-        let prev = gray[cy * W + cx];
-        for (let step = rStart; step < 220; step++) {
-          const px = cx + dx * step;
-          const py = cy + dy * step;
-          if (px <= 4 || px >= W - 4 || py <= 4 || py >= H - 4) break;
-          // Rata-rata strip 3px tegak lurus agar tahan noise
-          let val = 0;
-          for (let k = -1; k <= 1; k++) {
-            const ox = px + dy * k;
-            const oy = py + dx * k;
-            val += gray[oy * W + ox];
-          }
-          val /= 3;
-          if (step > rStart + 2 && Math.abs(val - prev) > edgeGradThresh) {
-            return { distPx: step, x: px, y: py };
-          }
-          prev = val;
-        }
-        return null;
-      }
-
-      const dirPref = document.getElementById('edgeScanDir').value;
-      const candidates = [];
-      if (dirPref === 'auto' || dirPref === 'right') {
-        const r = scanEdge(1, 0); if (r) candidates.push({ dir: 'KANAN', ...r });
-      }
-      if (dirPref === 'auto' || dirPref === 'left') {
-        const l = scanEdge(-1, 0); if (l) candidates.push({ dir: 'KIRI', ...l });
-      }
-      if (dirPref === 'auto' || dirPref === 'top') {
-        const t = scanEdge(0, -1); if (t) candidates.push({ dir: 'ATAS', ...t });
-      }
-      if (dirPref === 'auto' || dirPref === 'bottom') {
-        const b = scanEdge(0, 1); if (b) candidates.push({ dir: 'BAWAH', ...b });
-      }
-
-      candidates.sort((a, b) => a.distPx - b.distPx);
-      const nearestEdge = candidates[0];
-
-      // 3. Kalibrasi otomatis mm/px dari diameter lubang dash rivet
-      const dash = parseFloat(document.getElementById('camHoleDash').value);
-      const holeDiaMm = getDashDiameterMm(dash);
-      const mmPerPx = holeDiaMm / bestBlob.diaPx;
-
-      // Gambar lingkaran pengunci lubang otomatis
-      const ocx = bestBlob.cx * sx;
-      const ocy = bestBlob.cy * sy;
-      const orad = (bestBlob.diaPx / 2) * sx;
-
-      octx.strokeStyle = '#00d4ff';
-      octx.lineWidth = 2.5;
-      octx.beginPath();
-      octx.arc(ocx, ocy, orad, 0, Math.PI * 2);
-      octx.stroke();
-
-      // Lingkaran Zona Minimum 2.0D (Merah) & Zona Ideal 2.5D (Hijau)
-      const rad2D = (2.0 * bestBlob.diaPx) * sx;
-      const rad25D = (2.5 * bestBlob.diaPx) * sx;
-
-      octx.strokeStyle = 'rgba(230, 57, 70, 0.85)';
-      octx.lineWidth = 1.6;
-      octx.setLineDash([5, 3]);
-      octx.beginPath();
-      octx.arc(ocx, ocy, rad2D, 0, Math.PI * 2);
-      octx.stroke();
-
-      octx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
-      octx.beginPath();
-      octx.arc(ocx, ocy, rad25D, 0, Math.PI * 2);
-      octx.stroke();
-      octx.setLineDash([]);
-
-      if (nearestEdge) {
-        const edMm = nearestEdge.distPx * mmPerPx;
-        const edRatio = edMm / holeDiaMm;
-        const ex = nearestEdge.x * sx;
-        const ey = nearestEdge.y * sy;
-        const isSafe = edRatio >= 2.0;
-        const isIdeal = edRatio >= 2.4;
-
-        // Garis ukur otomatis dari pusat lubang ke tepi barang
-        octx.strokeStyle = isSafe ? '#10b981' : '#e63946';
-        octx.lineWidth = 3;
-        octx.beginPath();
-        octx.moveTo(ocx, ocy);
-        octx.lineTo(ex, ey);
-        octx.stroke();
-
-        // Garis penanda tepi barang terdeteksi
-        octx.strokeStyle = '#f59e0b';
-        octx.lineWidth = 3;
-        octx.beginPath();
-        if (nearestEdge.dir === 'KANAN' || nearestEdge.dir === 'KIRI') {
-          octx.moveTo(ex, ey - 35); octx.lineTo(ex, ey + 35);
-        } else {
-          octx.moveTo(ex - 35, ey); octx.lineTo(ex + 35, ey);
-        }
-        octx.stroke();
-
-        // Label HUD langsung di layar kamera
-        octx.fillStyle = 'rgba(6, 9, 14, 0.85)';
-        octx.fillRect(12, 10, 290, 26);
-        octx.fillStyle = isSafe ? '#6ee7b7' : '#fda4af';
-        octx.font = 'bold 13px monospace';
-        octx.fillText(`ED (${nearestEdge.dir}): ${edMm.toFixed(2)} mm (${edRatio.toFixed(2)}D)`, 18, 27);
-
-        // Update Panel Readout
-        document.getElementById('autoEdMm').textContent = `${edMm.toFixed(2)} mm`;
-        document.getElementById('autoEdRatio').textContent = `${edRatio.toFixed(2)} D (${nearestEdge.dir})`;
-        document.getElementById('autoScaleInfo').textContent = `Ø ${holeDiaMm.toFixed(2)}mm = ${bestBlob.diaPx.toFixed(1)}px`;
-
-        const verdict = document.getElementById('autoEdgeVerdict');
-        if (isIdeal) {
-          verdict.className = 'status-pill status-pass';
-          verdict.innerHTML = `TITIK IDEAL (${edRatio.toFixed(2)}D): Jarak pusat lubang ke ujung barang (${edMm.toFixed(2)} mm) memenuhi standar ideal ≥ 2.5D.`;
-        } else if (isSafe) {
-          verdict.className = 'status-pill status-warn';
-          verdict.innerHTML = `AMAN MINIMUM (${edRatio.toFixed(2)}D): Jarak tepi ${edMm.toFixed(2)} mm lolos batas minimum 2.0D (${(2 * holeDiaMm).toFixed(2)} mm), namun sedikit di bawah titik ideal 2.5D.`;
-        } else {
-          verdict.className = 'status-pill status-fail';
-          verdict.innerHTML = `BAHAYA / REJECT (${edRatio.toFixed(2)}D): Jarak tepi ${edMm.toFixed(2)} mm terlalu dekat ujung barang! Minimum aman adalah ${(2 * holeDiaMm).toFixed(2)} mm (2.0D).`;
-        }
-      }
-    }
-
-    // ==================== TAB 3: KAMERA PEMBACA GAMBAR KERJA PANDANGAN EROPA (ISO-E) ====================
-    let isoStream = null;
-    let isoAnimId = null;
-    let isoFrozen = false;
-    let isoUploadedImg = null;
-    let showMiter45 = true;
-    let activeIsoZone = 'front';
-
-    const isoZoneInfo = {
-      front: '<b>PANDANGAN DEPAN (A - Acuan Utama):</b> Posisikan tampak utama komponen di kotak tengah HUD kamera. Dalam Proyeksi Eropa (ISO-E), benda berada di antara pengamat dan bidang proyeksi.',
-      top: '<b>PANDANGAN ATAS (B → Terletak DI BAWAH Depan):</b> Dalam Proyeksi Eropa, tampak atas digambarkan di sisi BAWAH pandangan depan. Periksa kelurusan vertikal setiap fitur lubang dan tepi.',
-      bottom: '<b>PANDANGAN BAWAH (E → Terletak DI ATAS Depan):</b> Tampak dari sisi bawah benda digambarkan di bagian ATAS pandangan depan.',
-      left: '<b>PANDANGAN SAMPING KIRI (C → Terletak DI KANAN Depan):</b> Pengamat melihat dari kiri benda sehingga proyeksinya berada di sebelah KANAN pandangan depan. Gunakan Garis Miter 45° untuk mencocokkan lebar dengan Pandangan Atas.',
-      right: '<b>PANDANGAN SAMPING KANAN (D → Terletak DI KIRI Depan):</b> Pengamat melihat dari kanan benda sehingga proyeksinya diletakkan di sebelah KIRI pandangan depan.',
-      symbol: '<b>SIMBOL PROYEKSI EROPA (ISO-E):</b> Kerucut terpancung berada di KIRI dan dua lingkaran konsentris di KANAN pada Title Block. Jika lingkaran di kiri, gambar memakai Proyeksi Amerika (ISO-A).'
-    };
-
-    function setIsoActiveZone(zone, btn) {
-      activeIsoZone = zone;
-      document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('isoZoneDesc').innerHTML = isoZoneInfo[zone];
-      drawIsoCameraHud();
-    }
-
-    function toggleMiterGuide() {
-      showMiter45 = !showMiter45;
-      drawIsoCameraHud();
-    }
-
-    async function toggleIsoCamera() {
-      const video = document.getElementById('isoVideo');
-      const btn = document.getElementById('btnStartIsoCam');
-
-      if (isoStream) {
-        isoStream.getTracks().forEach(t => t.stop());
-        isoStream = null;
-        if (isoAnimId) cancelAnimationFrame(isoAnimId);
-        btn.textContent = '📷 Kamera Blueprint';
-        return;
-      }
-
-      try {
-        isoUploadedImg = null;
-        isoFrozen = false;
-        isoStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        video.srcObject = isoStream;
-        await video.play();
-        btn.textContent = '⏹️ Matikan Kamera';
-        const loop = () => {
-          if (!isoStream) return;
-          if (!isoFrozen) drawIsoCameraHud();
-          isoAnimId = requestAnimationFrame(loop);
-        };
-        loop();
-      } catch (err) {
-        document.getElementById('isoZoneDesc').innerHTML =
-          `Kamera live belum diizinkan (${err.message}). Gunakan tombol <b>Foto Drawing</b> untuk memuat foto gambar kerja ke dalam HUD Proyeksi Eropa.`;
-        drawIsoCameraHud();
-      }
-    }
-
-    function toggleFreezeIso() {
-      isoFrozen = !isoFrozen;
-    }
-
-    document.getElementById('isoPhotoUpload').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (isoStream) toggleIsoCamera();
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          isoUploadedImg = img;
-          drawIsoCameraHud();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function initIsoCanvasPreview() {
-      drawIsoCameraHud();
-    }
-
-    function drawIsoCameraHud() {
-      const canvas = document.getElementById('isoOverlayCanvas');
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width || 480;
-      canvas.height = rect.height || 330;
-      const g = canvas.getContext('2d');
-      const W = canvas.width, H = canvas.height;
-      g.clearRect(0, 0, W, H);
-
-      if (isoUploadedImg) {
-        g.drawImage(isoUploadedImg, 0, 0, W, H);
-        g.fillStyle = 'rgba(6, 9, 14, 0.35)';
-        g.fillRect(0, 0, W, H);
-      }
-
-      // Tata Letak HUD Proyeksi Eropa (First Angle) di atas Kamera:
-      // [D: Kanan]  [A: Depan]  [C: Kiri]
-      //             [B: Atas]
-      const cx = W * 0.46;
-      const cy = H * 0.42;
-      const bw = W * 0.26;
-      const bh = H * 0.28;
-
-      const zones = {
-        front:  { x: cx - bw / 2, y: cy - bh / 2, w: bw, h: bh, title: 'A: DEPAN' },
-        top:    { x: cx - bw / 2, y: cy + bh / 2 + 16, w: bw, h: bh * 0.85, title: 'B: ATAS (Di Bawah)' },
-        bottom: { x: cx - bw / 2, y: cy - bh * 1.35 - 16, w: bw, h: bh * 0.85, title: 'E: BAWAH (Di Atas)' },
-        left:   { x: cx + bw / 2 + 18, y: cy - bh / 2, w: bw * 0.85, h: bh, title: 'C: KIRI (Di Kanan)' },
-        right:  { x: cx - bw * 1.35 - 18, y: cy - bh / 2, w: bw * 0.85, h: bh, title: 'D: KANAN (Di Kiri)' }
-      };
-
-      // Garis sumbu proyeksi orthogonal
-      g.strokeStyle = 'rgba(0, 212, 255, 0.45)';
-      g.lineWidth = 1;
-      g.setLineDash([5, 4]);
-      g.beginPath();
-      g.moveTo(0, cy - bh / 2); g.lineTo(W, cy - bh / 2);
-      g.moveTo(0, cy + bh / 2); g.lineTo(W, cy + bh / 2);
-      g.moveTo(cx - bw / 2, 0); g.lineTo(cx - bw / 2, H);
-      g.moveTo(cx + bw / 2, 0); g.lineTo(cx + bw / 2, H);
-      g.stroke();
-      g.setLineDash([]);
-
-      // Garis Miter 45 derajat di kuadran kanan-bawah untuk proyeksi B <-> C
-      if (showMiter45) {
-        const mx = cx + bw / 2 + 9;
-        const my = cy + bh / 2 + 8;
-        g.strokeStyle = '#f59e0b';
-        g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(mx, my);
-        g.lineTo(mx + 120, my + 120);
-        g.stroke();
-        g.fillStyle = '#f59e0b';
-        g.font = 'bold 10px monospace';
-        g.fillText('MITER 45°', mx + 38, my + 32);
-      }
-
-      // Gambar kotak masing-masing zona pandangan
-      for (const [key, z] of Object.entries(zones)) {
-        const isAct = key === activeIsoZone;
-        g.strokeStyle = isAct ? '#10b981' : 'rgba(248, 250, 252, 0.65)';
-        g.fillStyle = isAct ? 'rgba(16, 185, 129, 0.18)' : 'rgba(6, 9, 14, 0.25)';
-        g.lineWidth = isAct ? 2.5 : 1.3;
-        g.fillRect(z.x, z.y, z.w, z.h);
-        g.strokeRect(z.x, z.y, z.w, z.h);
-
-        g.fillStyle = isAct ? '#6ee7b7' : '#e2e8f0';
-        g.font = 'bold 10px monospace';
-        g.fillText(z.title, z.x + 4, z.y + 13);
-      }
-
-      // Simbol Proyeksi Eropa ISO-E di pojok kanan atas kamera untuk pencocokan Title Block
-      const sx = W - 112, sy = 10;
-      g.fillStyle = 'rgba(6, 9, 14, 0.85)';
-      g.strokeStyle = '#00d4ff';
-      g.lineWidth = 1.2;
-      g.fillRect(sx, sy, 102, 46);
-      g.strokeRect(sx, sy, 102, 46);
-      // Kerucut kiri
-      g.strokeStyle = '#10b981';
-      g.lineWidth = 1.8;
-      g.beginPath();
-      g.moveTo(sx + 12, sy + 16); g.lineTo(sx + 40, sy + 9);
-      g.lineTo(sx + 40, sy + 37); g.lineTo(sx + 12, sy + 30);
-      g.closePath(); g.stroke();
-      // Lingkaran kanan
-      g.beginPath(); g.arc(sx + 72, sy + 23, 14, 0, Math.PI * 2); g.stroke();
-      g.beginPath(); g.arc(sx + 72, sy + 23, 7, 0, Math.PI * 2); g.stroke();
-    }
-
-    function calcIso2768() {
-      const val = parseFloat(document.getElementById('isoDimInput').value) || 0;
-      let tol = 0.1;
-      if (val > 3 && val <= 6) tol = 0.1;
-      else if (val > 6 && val <= 30) tol = 0.2;
-      else if (val > 30 && val <= 120) tol = 0.3;
-      else if (val > 120 && val <= 400) tol = 0.5;
-      else if (val > 400) tol = 0.8;
-
-      document.getElementById('isoDimResult').value =
-        `${(val - tol).toFixed(2)} – ${(val + tol).toFixed(2)} mm (±${tol.toFixed(2)})`;
-    }
-
-    // Inisialisasi awal saat aplikasi dibuka
-    calculateRivetLayout();
-    updateCamHoleSpec();
-  </script>
+  </main>
+
+  <script src="js/camera-manager.js"></script>
+  <script src="js/edge-detector.js"></script>
+  <script src="js/isoe-hud.js"></script>
+  <script src="js/rivet-calculator.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
